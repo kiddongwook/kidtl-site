@@ -1,0 +1,24 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/회사소개", "destination": "/#about", "permanent": false },
+    { "source": "/인증현황", "destination": "/#certification", "permanent": false },
+    { "source": "/회사연혁", "destination": "/#history", "permanent": false },
+    { "source": "/제품소개", "destination": "/#products", "permanent": false },
+    { "source": "/general-6", "destination": "/#products", "permanent": false },
+    { "source": "/온라인문의", "destination": "/#contact", "permanent": false },
+    { "source": "/오시는길", "destination": "/#contact", "permanent": false },
+    { "source": "/file-share", "destination": "/", "permanent": false }
+  ]
+}

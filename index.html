@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIDTL — 한국인식기술연구소 | KISA 인증 생체인증 기술</title>
+<meta name="description" content="KISA 인증을 받은 지정맥·얼굴인식 알고리즘을 자체 개발하는 생체인증 기술 R&D 전문기업, (주)한국인식기술연구소.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  /* ============ RESET & BASE ============ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: #FFFFFF;
+    color: #0A1228;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ============ TOKENS ============ */
+  :root {
+    --navy-950: #050A1E;
+    --navy-900: #0A1228;
+    --navy-800: #0F1F44;
+    --navy-700: #1E3A8A;
+    --cyan-500: #00A8E1;
+    --cyan-400: #38BDF8;
+    --cyan-300: #7DD3FC;
+    --ink-50: #F8FAFC;
+    --ink-100: #F1F5F9;
+    --ink-200: #E2E8F0;
+    --ink-300: #CBD5E1;
+    --ink-500: #64748B;
+    --ink-700: #334155;
+    --ink-900: #0F172A;
+  }
+
+  /* ============ LAYOUT ============ */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  @media (min-width: 768px) { .container { padding: 0 48px; } }
+  @media (min-width: 1024px) { .container { padding: 0 80px; } }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cyan-500);
+    margin-bottom: 16px;
+  }
+  .eyebrow.eyebrow-dark { color: var(--cyan-400); }
+
+  /* ============ HEADER ============ */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(15, 31, 68, 0.08);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo-link { display: flex; align-items: center; gap: 12px; }
+  .logo-img { height: 36px; width: auto; }
+  .logo-text { font-size: 13px; font-weight: 600; color: var(--navy-800); letter-spacing: -0.01em; line-height: 1.2; }
+  .logo-sub { font-size: 10px; color: var(--ink-500); letter-spacing: 0.08em; }
+  .nav-menu { display: none; gap: 32px; }
+  @media (min-width: 1024px) { .nav-menu { display: flex; } }
+  .nav-menu a { font-size: 14px; font-weight: 500; color: var(--ink-700); transition: color .2s; }
+  .nav-menu a:hover { color: var(--navy-800); }
+  .btn-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--navy-800); color: #fff;
+    padding: 12px 22px; border-radius: 6px;
+    font-size: 14px; font-weight: 600;
+    transition: all .2s; border: none; cursor: pointer;
+  }
+  .btn-cta:hover { background: var(--navy-700); transform: translateY(-1px); }
+  .btn-cta.btn-cyan { background: var(--cyan-500); color: var(--navy-900); }
+  .btn-cta.btn-cyan:hover { background: var(--cyan-400); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid rgba(255,255,255,0.25); color: #fff;
+    padding: 12px 22px; border-radius: 6px;
+    font-size: 14px; font-weight: 600;
+    transition: all .2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--navy-800); color: var(--navy-800);
+    padding: 12px 22px; border-radius: 6px;
+    font-size: 14px; font-weight: 600;
+    transition: all .2s;
+  }
+  .btn-outline:hover { background: var(--navy-800); color: #fff; }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #050A1E 0%, #0A1228 40%, #0F1F44 100%);
+    color: #fff;
+    padding: 120px 0 140px;
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,168,225,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(56,189,248,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+  }
+  .hero-svg {
+    position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+    width: 720px; height: 720px; opacity: 0.5;
+    pointer-events: none;
+  }
+  @media (max-width: 1024px) { .hero-svg { opacity: 0.15; right: -200px; } }
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,168,225,0.1);
+    border: 1px solid rgba(0,168,225,0.3);
+    padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    color: var(--cyan-300);
+    margin-bottom: 32px;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan-400); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: 28px;
+  }
+  .hero h1 .accent { color: var(--cyan-400); }
+  .hero-sub {
+    font-size: clamp(16px, 1.5vw, 19px);
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    max-width: 580px;
+    margin-bottom: 44px;
+  }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-stats {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  @media (max-width: 768px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
+  .hero-stat { background: rgba(10,18,40,0.6); padding: 24px; backdrop-filter: blur(10px); }
+  .hero-stat-num {
+    font-size: 28px; font-weight: 800; color: var(--cyan-400);
+    margin-bottom: 4px; letter-spacing: -0.02em;
+  }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.6); letter-spacing: 0.04em; }
+
+  /* ============ SECTION HELPERS ============ */
+  .section { padding: 100px 0; }
+  @media (max-width: 768px) { .section { padding: 64px 0; } }
+  .section-bg-light { background: var(--ink-50); }
+  .section-bg-dark { background: var(--navy-950); color: #fff; }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+  .section-head h2 {
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--navy-900);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .section-head.dark h2 { color: #fff; }
+  .section-head p { color: var(--ink-500); font-size: 17px; line-height: 1.6; }
+  .section-head.dark p { color: rgba(255,255,255,0.65); }
+
+  /* ============ 3-UP CARDS ============ */
+  .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--ink-200);
+    border-radius: 12px;
+    padding: 36px 32px;
+    transition: all .3s cubic-bezier(.16,1,.3,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cyan-500), var(--cyan-400));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .4s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -16px rgba(15,31,68,0.16); border-color: var(--cyan-500); }
+  .card:hover::before { transform: scaleX(1); }
+  .card-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, #E0F2FE, #BAE6FD);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    color: var(--navy-800);
+  }
+  .card h3 { font-size: 20px; font-weight: 700; color: var(--navy-900); margin-bottom: 12px; letter-spacing: -0.01em; }
+  .card p { color: var(--ink-500); font-size: 15px; line-height: 1.65; }
+  .tag-row {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid var(--ink-200);
+  }
+  .tag {
+    font-size: 11px; font-weight: 600;
+    padding: 5px 10px;
+    background: var(--ink-100);
+    color: var(--ink-700);
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+  }
+  .tag.tag-primary { background: rgba(0,168,225,0.08); color: var(--navy-800); }
+
+  /* ============ TECHNOLOGY ============ */
+  .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; }
+  .tech-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 48px 40px;
+    border: 1px solid var(--ink-200);
+    position: relative;
+  }
+  .tech-card-num {
+    position: absolute; top: 32px; right: 32px;
+    font-size: 11px; font-weight: 600; color: var(--ink-300); letter-spacing: 0.1em;
+  }
+  .tech-card-icon {
+    width: 56px; height: 56px;
+    background: var(--navy-800);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+    color: var(--cyan-400);
+  }
+  .tech-card h3 { font-size: 26px; font-weight: 700; color: var(--navy-900); margin-bottom: 8px; letter-spacing: -0.02em; }
+  .tech-card .tech-card-en { font-size: 13px; color: var(--ink-500); margin-bottom: 20px; font-family: 'Inter', sans-serif; letter-spacing: 0.02em; }
+  .tech-card p { color: var(--ink-700); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
+  .tech-card ul { list-style: none; display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--ink-200); }
+  .tech-card li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--ink-700); }
+  .tech-card li svg { flex-shrink: 0; margin-top: 2px; color: var(--cyan-500); }
+
+  /* ============ ABOUT ============ */
+  .about-grid { display: grid; grid-template-columns: 1fr; gap: 60px; align-items: start; }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: 1.1fr 1fr; gap: 80px; } }
+  .about-text h2 {
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 700; color: var(--navy-900);
+    letter-spacing: -0.02em; line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .about-text p { font-size: 16px; line-height: 1.8; color: var(--ink-700); margin-bottom: 16px; }
+  .about-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stat-card {
+    background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+    color: #fff;
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::after {
+    content: ''; position: absolute; bottom: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(0,168,225,0.3) 0%, transparent 70%);
+  }
+  .stat-num { font-size: 36px; font-weight: 800; color: var(--cyan-400); margin-bottom: 4px; letter-spacing: -0.03em; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+  .mission-vision {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .mv-card {
+    background: #fff;
+    padding: 36px;
+    border-radius: 12px;
+    border: 1px solid var(--ink-200);
+    border-left: 4px solid var(--cyan-500);
+  }
+  .mv-card h3 {
+    font-size: 22px; font-weight: 700; color: var(--navy-900);
+    margin-bottom: 20px; letter-spacing: -0.01em;
+  }
+  .mv-card ul { list-style: none; display: grid; gap: 12px; }
+  .mv-card li {
+    color: var(--ink-700); font-size: 15px; line-height: 1.5;
+    padding-left: 18px; position: relative;
+  }
+  .mv-card li::before {
+    content: ''; position: absolute; left: 0; top: 10px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cyan-500);
+  }
+
+  /* ============ CERTIFICATION ============ */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; max-width: 900px; margin: 0 auto; }
+  .cert-card {
+    background: #fff;
+    border: 1px solid var(--ink-200);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all .3s ease;
+  }
+  .cert-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(15,31,68,0.18); }
+  .cert-card-img-wrap {
+    background: var(--ink-100);
+    padding: 32px;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 320px;
+  }
+  .cert-card-img-wrap img { max-height: 260px; width: auto; object-fit: contain; }
+  .cert-card-body {
+    padding: 24px;
+    border-top: 1px solid var(--ink-200);
+    text-align: center;
+  }
+  .cert-card-body h4 { font-size: 17px; font-weight: 700; color: var(--navy-900); margin-bottom: 6px; }
+  .cert-card-body p { font-size: 13px; color: var(--ink-500); }
+
+  /* ============ PRODUCT ============ */
+  .product-card {
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--navy-700) 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 900px) { .product-card { grid-template-columns: 1fr 1fr; padding: 80px; gap: 60px; } }
+  @media (max-width: 600px) { .product-card { padding: 40px 28px; } }
+  .product-card::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,168,225,0.2) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .product-card-content { position: relative; z-index: 2; }
+  .product-tag {
+    display: inline-block; background: var(--cyan-500); color: var(--navy-900);
+    padding: 6px 14px; border-radius: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+  .product-card h3 {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+    margin-bottom: 24px;
+  }
+  .product-card p { font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.75); margin-bottom: 32px; max-width: 440px; }
+  .product-card-img-wrap {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative; z-index: 2;
+  }
+  .product-card-img-wrap img { border-radius: 8px; width: 100%; }
+
+  /* ============ HISTORY ============ */
+  .timeline { max-width: 720px; margin: 0 auto; position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(to bottom, var(--cyan-500), var(--ink-200));
+  }
+  .tl-item { position: relative; padding-bottom: 32px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ''; position: absolute; left: -28px; top: 6px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--cyan-500);
+    z-index: 2;
+  }
+  .tl-item.tl-highlight::before { background: var(--navy-800); border-color: var(--cyan-500); width: 20px; height: 20px; left: -29px; top: 5px; box-shadow: 0 0 0 4px rgba(0,168,225,0.15); }
+  .tl-date { font-size: 13px; font-weight: 600; color: var(--cyan-500); letter-spacing: 0.02em; margin-bottom: 4px; }
+  .tl-item.tl-highlight .tl-date { color: var(--navy-800); }
+  .tl-text { font-size: 15px; color: var(--ink-900); line-height: 1.5; }
+  .tl-item.tl-highlight .tl-text { font-weight: 700; }
+
+  /* ============ CTA SECTION ============ */
+  .cta-section {
+    background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+    color: #fff;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 30% 50%, rgba(0,168,225,0.15) 0%, transparent 50%);
+  }
+  .cta-inner { text-align: center; position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+  .cta-inner h2 { font-size: clamp(28px, 3.6vw, 48px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .cta-inner p { font-size: 17px; color: rgba(255,255,255,0.7); margin-bottom: 40px; }
+  .cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 56px; }
+  .contact-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 720px; margin: 0 auto; }
+  .contact-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: left;
+  }
+  .contact-label { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .contact-value { font-size: 15px; color: #fff; font-weight: 500; }
+  .contact-value a { color: var(--cyan-400); }
+
+  /* ============ FOOTER ============ */
+  .footer { background: var(--navy-950); color: #fff; padding: 80px 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .footer-brand { max-width: 320px; }
+  .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.6); }
+  .footer-col h4 { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .footer-col p, .footer-col a { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.6); display: block; transition: color .2s; }
+  .footer-col a:hover { color: var(--cyan-400); }
+  .footer-bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    padding-top: 32px; font-size: 13px; color: rgba(255,255,255,0.4);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="logo-link">
+      <img src="https://static.wixstatic.com/media/596fef_a7f4d4410d4c49ce86cae52ffb7621cd~mv2.png" alt="한국인식기술연구소" class="logo-img">
+    </a>
+    <nav class="nav-menu">
+      <a href="#about">회사소개</a>
+      <a href="#solutions">솔루션</a>
+      <a href="#technology">핵심기술</a>
+      <a href="#certification">인증</a>
+      <a href="#products">제품</a>
+      <a href="#history">연혁</a>
+    </nav>
+    <a href="#contact" class="btn-cta">
+      문의하기
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid"></div>
+
+  <!-- 추상 생체인증 그래픽 -->
+  <svg class="hero-svg" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="g1" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#00A8E1" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#00A8E1" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="360" cy="360" r="280" fill="none" stroke="#00A8E1" stroke-width="1" stroke-opacity="0.3"/>
+    <circle cx="360" cy="360" r="220" fill="none" stroke="#00A8E1" stroke-width="1" stroke-opacity="0.4"/>
+    <circle cx="360" cy="360" r="160" fill="none" stroke="#00A8E1" stroke-width="1" stroke-opacity="0.5"/>
+    <circle cx="360" cy="360" r="100" fill="url(#g1)" opacity="0.4"/>
+    <!-- 지문 비슷한 곡선들 -->
+    <g stroke="#00A8E1" stroke-width="1.5" fill="none" stroke-opacity="0.5">
+      <path d="M 200 360 Q 360 200 520 360 Q 360 520 200 360"/>
+      <path d="M 230 360 Q 360 250 490 360 Q 360 470 230 360"/>
+      <path d="M 260 360 Q 360 290 460 360 Q 360 430 260 360"/>
+      <path d="M 290 360 Q 360 320 430 360 Q 360 400 290 360"/>
+    </g>
+    <!-- 노드 점들 -->
+    <g fill="#38BDF8">
+      <circle cx="360" cy="80" r="3"/>
+      <circle cx="500" cy="120" r="2.5"/>
+      <circle cx="600" cy="240" r="3"/>
+      <circle cx="640" cy="360" r="3.5"/>
+      <circle cx="600" cy="480" r="2.5"/>
+      <circle cx="500" cy="600" r="3"/>
+      <circle cx="360" cy="640" r="3"/>
+      <circle cx="220" cy="600" r="2.5"/>
+      <circle cx="120" cy="480" r="3"/>
+      <circle cx="80" cy="360" r="3.5"/>
+      <circle cx="120" cy="240" r="2.5"/>
+      <circle cx="220" cy="120" r="3"/>
+    </g>
+  </svg>
+
+  <div class="container hero-content">
+    <span class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      KISA 인증 알고리즘 보유 · 기준 EER 1% 이하 통과
+    </span>
+    <h1>
+      검증된 생체인증 기술로<br>
+      <span class="accent">더 안전한 미래</span>를 만듭니다
+    </h1>
+    <p class="hero-sub">
+      생체인증 알고리즘과 모듈, PC 소프트웨어, 모바일 앱까지 —<br>
+      통합 솔루션을 자체 개발하는 R&D 전문기업입니다.
+    </p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-cta btn-cyan">
+        제품 보러가기
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#technology" class="btn-ghost">기술 자세히 보기</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">2022</div>
+        <div class="hero-stat-label">법인 설립</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2</div>
+        <div class="hero-stat-label">KISA 인증 알고리즘</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">&lt;1%</div>
+        <div class="hero-stat-label">EER 성능</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">엘리트 팀</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-UP CARDS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why us</span>
+      <h2>왜 한국인식기술연구소인가</h2>
+      <p>R&D 역량·공식 인증·산업 적용 — 생체인증 기술이 필요한 모든 환경을 위한 신뢰</p>
+    </div>
+    <div class="cards-3">
+      <div class="card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v5c0 5 4 9 9 10 5-1 9-5 9-10V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>KISA 인증</h3>
+        <p>한국인터넷진흥원의 바이오인식시스템 성능 시험에서 지정맥·얼굴 두 알고리즘 모두 EER 1% 이하로 인증 완료.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        </div>
+        <h3>자체 R&D</h3>
+        <p>석·박사급 엔지니어 중심의 엘리트 팀이 AI 알고리즘부터 모듈 하드웨어까지 자체 개발하는 기술 내재화.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>산업 적용</h3>
+        <p>보안·출입통제·금융·공공 등 다양한 환경에 맞춤 적용 가능한 모듈과 솔루션을 제공합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="section section-bg-light" id="solutions">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Solutions</span>
+      <h2>통합 소프트웨어 솔루션</h2>
+      <p>생체인증을 넘어, 고객의 비즈니스를 완성하는 PC 소프트웨어와 모바일 앱까지 — 자체 R&D 역량으로 제공합니다</p>
+    </div>
+    <div class="cards-3">
+      <div class="card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V7a5 5 0 0110 0v4"/><rect x="5" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/></svg>
+        </div>
+        <h3>생체인증 솔루션</h3>
+        <p>KISA 인증 지정맥·얼굴인식 알고리즘과 인증 모듈을 자체 설계·공급. 라이선스 또는 하드웨어 모듈 단위로 제공합니다.</p>
+        <div class="tag-row">
+          <span class="tag tag-primary">KISA 인증</span>
+          <span class="tag">알고리즘</span>
+          <span class="tag">하드웨어 모듈</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>PC Logon 통합 솔루션</h3>
+        <p>Windows 인증 시스템 풀스택을 자체 개발했습니다. <strong style="color:var(--navy-900);font-weight:600;">Credential Provider · 클라이언트 Agent · 인증 Server</strong>를 통합한 All-in-One PC Logon 시스템 — 생체인증과 결합해 강화된 PC 보안 환경을 구현합니다.</p>
+        <div class="tag-row">
+          <span class="tag tag-primary">All-in-One</span>
+          <span class="tag">Credential Provider</span>
+          <span class="tag">Agent</span>
+          <span class="tag">Server</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+        </div>
+        <h3>모바일 앱 개발</h3>
+        <p>iOS·Android 네이티브 자체 서비스 앱 다수 출시. 키즈·게임·키보드 IME·라이프스타일까지, 시스템 레벨부터 콘텐츠 영역까지 폭넓은 분야의 개발 역량을 보유합니다.</p>
+        <div class="tag-row">
+          <span class="tag">키즈앱</span>
+          <span class="tag">게임</span>
+          <span class="tag tag-primary">키보드 IME</span>
+          <span class="tag">라이프스타일</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="section" id="technology">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Technology</span>
+      <h2>핵심 기술</h2>
+      <p>물리 생체 인증 분야의 두 가지 검증된 알고리즘 — 모두 KISA 성능인증 완료</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <span class="tech-card-num">01 / 02</span>
+        <div class="tech-card-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v6a6 6 0 0012 0V2"/><path d="M6 22h12"/><path d="M12 14v8"/></svg>
+        </div>
+        <h3>지정맥 인식</h3>
+        <p class="tech-card-en">Finger Vein Recognition</p>
+        <p>손가락 내부의 정맥 패턴을 적외선으로 인식하는 기술. 복제 불가능한 인체 내부 정보를 사용하여 지문·얼굴 대비 위변조 위험이 현저히 낮습니다.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>KISA 성능인증 (EER 1% 이하)</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>위변조 불가 인체 내부 정보 활용</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>금융·의료 보안 환경 적합</li>
+        </ul>
+      </div>
+      <div class="tech-card">
+        <span class="tech-card-num">02 / 02</span>
+        <div class="tech-card-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </div>
+        <h3>얼굴 인식</h3>
+        <p class="tech-card-en">Face Recognition</p>
+        <p>비접촉·고속 인증이 가능한 얼굴 인식 기술. 다양한 조명·각도 환경에서 정확한 인식률을 유지하며, 대규모 출입 환경에 최적화되어 있습니다.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>KISA 성능인증 (EER 1% 이하)</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>비접촉 고속 인증</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>출입통제·시간관리 시스템 적합</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="eyebrow">About us</span>
+        <h2>미래를 대비한<br>혁신의 시작</h2>
+        <p>(주)한국인식기술연구소는 2022년 1월 4일 창업한 Startup 기업입니다.</p>
+        <p>AI 알고리즘과 Embedded System 분야 석·박사급 엔지니어 4명, 영업 전문가 1명, 그리고 대학 교수 출신의 대표이사로 구성된 엘리트 팀입니다.</p>
+        <p>이전의 선행기술연구소에서 안저카메라 진단용 AI 알고리즘, 레이져 융합 비접촉 온도측정기 등 혁신적인 성과를 이뤄낸 기반 기술을 바탕으로, 모든 물리 인증 수단에 적용 가능한 AI 알고리즘 Platform을 개발하고 있습니다.</p>
+        <p>나아가 <strong style="color: var(--navy-900); font-weight: 600;">Windows PC 인증 시스템 풀스택</strong>과 자체 모바일 서비스 앱 라인업까지 — 알고리즘부터 응용 소프트웨어, 시스템 통합까지 통합 R&D 역량을 갖추고 있습니다.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card"><div class="stat-num">2022</div><div class="stat-label">법인 설립</div></div>
+        <div class="stat-card"><div class="stat-num">6명</div><div class="stat-label">엘리트 팀</div></div>
+        <div class="stat-card"><div class="stat-num">2건</div><div class="stat-label">KISA 인증</div></div>
+        <div class="stat-card"><div class="stat-num">&lt;1%</div><div class="stat-label">EER 성능</div></div>
+      </div>
+    </div>
+
+    <div class="mission-vision">
+      <div class="mv-card">
+        <h3>Mission</h3>
+        <ul>
+          <li>국내를 비롯해 세계를 향한 도전</li>
+          <li>물리 생체 인증 분야의 선두 주자</li>
+          <li>EER 0%를 향한 끊임없는 도전</li>
+        </ul>
+      </div>
+      <div class="mv-card">
+        <h3>Vision</h3>
+        <ul>
+          <li>나 혼자가 아닌 우리가 만들어가는 회사</li>
+          <li>서로 존중하고 신뢰를 바탕으로 결속</li>
+          <li>세계 최고 기술력 · 세계 최초 개발에 대한 자부심</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATION -->
+<section class="section section-bg-light" id="certification">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Certification</span>
+      <h2>검증된 신뢰</h2>
+      <p>한국인터넷진흥원(KISA) 바이오인식시스템 성능 시험 공식 인증</p>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-card-img-wrap">
+          <img src="https://static.wixstatic.com/media/596fef_8192748508b045ecb23ae594e7d361f2~mv2.png/v1/fill/w_487,h_690,al_c,q_85/kisa%EC%9D%B8%EC%A6%9D%EC%84%9C(%EC%96%BC%EA%B5%B4).png" alt="KISA 얼굴인식 알고리즘 성능인증서">
+        </div>
+        <div class="cert-card-body">
+          <h4>KISA 얼굴인식</h4>
+          <p>알고리즘 성능 인증 · 2022.04.22</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-card-img-wrap">
+          <img src="https://static.wixstatic.com/media/596fef_a4df4a76fae04fa2bab08a3c9899ea28~mv2.png/v1/fill/w_488,h_690,al_c,q_85/596fef_a4df4a76fae04fa2bab08a3c9899ea28~mv2.png" alt="KISA 지정맥 알고리즘 성능인증서">
+        </div>
+        <div class="cert-card-body">
+          <h4>KISA 지정맥인식</h4>
+          <p>알고리즘 성능 인증 · 2022.08.12</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Products</span>
+      <h2>검증된 기술이 만든 신뢰의 솔루션</h2>
+    </div>
+    <div class="product-card">
+      <div class="product-card-content">
+        <span class="product-tag">FEATURED</span>
+        <h3>Dunoid</h3>
+        <p>한국인식기술연구소의 생체인증 기술을 집약한 인증 모듈. 검증된 알고리즘과 안정적인 하드웨어 설계로 다양한 환경에 적용 가능합니다.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="https://www.eleparts.co.kr/goods/view?no=12130458" target="_blank" rel="noopener" class="btn-cta btn-cyan">엘레파트 구매 →</a>
+          <a href="https://www.icbanq.com/P013477503" target="_blank" rel="noopener" class="btn-ghost">아이씨뱅큐 구매 →</a>
+        </div>
+      </div>
+      <div class="product-card-img-wrap">
+        <img src="https://static.wixstatic.com/media/596fef_c2947a0c4b7348e6b2fb212f1d4f6fe0~mv2.jpg/v1/fill/w_978,h_355,al_c,q_80/596fef_c2947a0c4b7348e6b2fb212f1d4f6fe0~mv2.jpg" alt="Dunoid 제품 이미지">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="section section-bg-light" id="history">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">History</span>
+      <h2>함께 걸어온 길</h2>
+      <p>창업 첫 해, 12개월 만에 만들어낸 성과들</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2022.09.01</div>
+        <div class="tl-text">Coin 인증용 지정맥 Camera Module 납품계약 (연 30만대)</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2022.08.14</div>
+        <div class="tl-text">Dual Aduino CPU Module 개발완료 · 대리점계약 (엘레파트, 아이씨뱅큐)</div>
+      </div>
+      <div class="tl-item tl-highlight">
+        <div class="tl-date">2022.08.12</div>
+        <div class="tl-text">KISA 지정맥인식 알고리즘 성능인증 통과</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2022.06.28</div>
+        <div class="tl-text">경기도 기술개발사업 선정 (물리생체정보 신분증 본인확인 기기)</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2022.05.09</div>
+        <div class="tl-text">Coin 인증용 지정맥 �
