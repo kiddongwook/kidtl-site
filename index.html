@@ -3,1308 +3,818 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KIDTL — (주)한국인식기술연구소 | KISA 인증 생체인증 R&D 전문기업</title>
-<meta name="description" content="KISA 인증 지정맥·얼굴인식 알고리즘부터 PC Logon 통합 솔루션, 모바일 앱까지 — 자체 R&D 역량으로 모든 물리 생체인증 환경에 맞춤 솔루션을 제공하는 전문기업.">
+<title>(주)한국인식기술연구소 | Korea Identification Develab</title>
+<meta name="description" content="지정맥·얼굴인식 알고리즘과 PC Logon 시스템, 임베디드 보드, 모바일 앱을 직접 개발하는 (주)한국인식기술연구소.">
 <meta name="google-site-verification" content="qP57WFZHcaLrF-3UT69lHksBrV0YcxY5SwmiH4dojqs">
 <meta name="naver-site-verification" content="5d1f38129fe620556ee1f664008258056ea8e957">
-<meta property="og:title" content="(주)한국인식기술연구소 — 생체인증 R&D 전문기업">
-<meta property="og:description" content="KISA 인증 지정맥·얼굴인식 알고리즘과 PC·모바일 통합 솔루션을 자체 개발합니다.">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="(주)한국인식기술연구소 — Korea Identification Develab">
+<meta property="og:description" content="생체인증, 알고리즘부터 제품까지.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kidtl.com">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-    background: #FFFFFF; color: #0A1228; line-height: 1.6;
-    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-    overflow-x: hidden;
-  }
-  img { max-width: 100%; display: block; }
-  a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{
+  --bg:#111214; --bg-2:#17181B; --bg-3:#1F2024;
+  --tx:#EDEDEB; --tx-2:#9A9A97; --tx-3:#6A6A68;
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --blue:#2F8FE6; --pill:#26272B;
+  --hh:72px; --pad:clamp(20px,2.4vw,40px);
+}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--bg);color:var(--tx);
+  line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;letter-spacing:-.01em}
+/* Lenis (inertial smooth scroll) */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--blue);color:#fff}
+.num{font-feature-settings:"tnum" 1}
+.px{padding-left:var(--pad);padding-right:var(--pad)}
 
-  :root {
-    --navy-950: #04081A; --navy-900: #08102B; --navy-800: #0F1F44; --navy-700: #1E3A8A;
-    --cyan-500: #00A8E1; --cyan-400: #38BDF8; --cyan-300: #7DD3FC;
-    --ink-50: #F8FAFC; --ink-100: #F1F5F9; --ink-200: #E2E8F0; --ink-300: #CBD5E1;
-    --ink-500: #64748B; --ink-600: #475569; --ink-700: #334155; --ink-900: #0F172A;
-  }
+/* ---------------- header ---------------- */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--hh);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:0 var(--pad);transition:background .35s ease,border-color .35s ease;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(17,18,20,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.logo img{height:26px;width:auto;filter:brightness(0) invert(1)}
+.pills{display:none;gap:6px}
+@media(min-width:960px){.pills{display:flex}}
+.pill{font-size:13.5px;font-weight:500;color:#C9C9C6;background:var(--pill);padding:7px 12px;border-radius:5px;transition:background .2s,color .2s}
+.pill:hover{background:#34353A;color:#fff}
+.hdr-r{grid-column:3;display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.lang{display:flex;background:var(--pill);border-radius:5px;padding:3px}
+.lang button{font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:3px;color:var(--tx-3);letter-spacing:.02em}
+.lang button.on{background:#3A3B40;color:#fff}
+.cta-top{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;background:var(--pill);padding:7px 12px;border-radius:5px;transition:background .2s}
+.cta-top:hover{background:#34353A}
+.cta-top i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:block}
+@media(max-width:600px){.cta-top{display:none}}
+.burger{width:34px;height:31px;border-radius:5px;background:var(--pill);display:grid;place-items:center}
+@media(min-width:960px){.burger{display:none}}
+.burger i{display:block;width:14px;height:1.5px;background:#fff;box-shadow:0 -4.5px 0 #fff,0 4.5px 0 #fff}
+.mnav{position:fixed;inset:var(--hh) 0 0;z-index:59;background:var(--bg);padding:16px var(--pad) 40px;display:none}
+body.open .mnav{display:block}
+body.open{overflow:hidden}
+.mnav a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:22px;font-weight:600;letter-spacing:-.02em}
 
-  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
-  @media (min-width: 768px) { .container { padding: 0 48px; } }
-  @media (min-width: 1024px) { .container { padding: 0 80px; } }
+/* ---------------- floating CTA ---------------- */
+.float{position:fixed;left:var(--pad);bottom:22px;z-index:55;display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue);color:#fff;font-size:13.5px;font-weight:600;padding:9px 13px;border-radius:5px;
+  box-shadow:0 8px 24px -10px rgba(47,143,230,.7);transition:transform .3s,background .2s,opacity .3s}
+.float.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+.float:hover{transform:translateY(-2px);background:#4A9FEC}
+.float svg{width:14px;height:14px}
 
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12px; font-weight: 600; letter-spacing: 0.2em;
-    text-transform: uppercase; color: var(--cyan-500); margin-bottom: 20px;
-  }
-  .eyebrow::before { content: ''; width: 24px; height: 1.5px; background: var(--cyan-500); }
-  .eyebrow.dark { color: var(--cyan-400); }
+/* ---------------- hero ---------------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  padding-top:var(--hh);padding-bottom:clamp(64px,9vh,104px)}
+.hero{background:#14130F}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 40%;
+  transform:scaleX(-1);animation:heroIn 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroIn{from{opacity:0;transform:scaleX(-1) scale(1.06)}to{opacity:1;transform:scaleX(-1) scale(1)}}
+.hero-light{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(0deg, rgba(17,18,20,.92) 0%, rgba(17,18,20,.55) 32%, rgba(17,18,20,0) 62%),
+    linear-gradient(90deg, rgba(17,18,20,.6) 0%, rgba(17,18,20,0) 55%),
+    linear-gradient(180deg, rgba(17,18,20,.55) 0%, rgba(17,18,20,0) 18%)}
+.hero-shadow{display:none}
+.hero-in{position:relative;z-index:2;will-change:transform,opacity}
+/* curtain: hero stays put, the rest of the page slides over it */
+.hero{position:sticky;top:0;z-index:0}
+.hero-media{position:absolute;inset:0;will-change:transform}
+.hero-dim{position:absolute;inset:0;background:#0B0B0C;opacity:0;pointer-events:none;z-index:1}
+.over{position:relative;z-index:1;background:var(--bg);box-shadow:0 -40px 80px -20px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(32px,4vw,58px);font-weight:600;line-height:1.1;letter-spacing:-.035em;margin-bottom:22px}
+.hero h1 .g{color:var(--tx-2)}
+.hero p{font-size:clamp(16px,1.35vw,20px);color:#CFCFCC;line-height:1.55;max-width:620px;margin-bottom:34px;letter-spacing:-.02em}
+.badges{display:flex;flex-wrap:wrap;gap:12px 28px}
+.badge{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#E4E4E1}
+.badge svg{width:18px;height:18px;flex-shrink:0}
 
-  .site-header {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: saturate(180%) blur(24px);
-    -webkit-backdrop-filter: saturate(180%) blur(24px);
-    border-bottom: 1px solid rgba(15,31,68,0.06);
-  }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 16px; }
-  .logo-link { display: flex; align-items: center; gap: 12px; }
-  .logo-img { height: 38px; width: auto; }
-  .nav-menu { display: none; gap: 36px; }
-  @media (min-width: 1024px) { .nav-menu { display: flex; } }
-  .nav-menu a {
-    font-size: 14px; font-weight: 500; color: var(--ink-700);
-    transition: color .2s; position: relative;
-  }
-  .nav-menu a::after {
-    content: ''; position: absolute; bottom: -6px; left: 0; right: 0;
-    height: 2px; background: var(--cyan-500);
-    transform: scaleX(0); transform-origin: center;
-    transition: transform .25s ease;
-  }
-  .nav-menu a:hover { color: var(--navy-800); }
-  .nav-menu a:hover::after { transform: scaleX(1); }
+/* ---------------- recognition strip ---------------- */
+.rec{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(min-width:860px){.rec{grid-template-columns:repeat(3,1fr)}}
+.rec-i{padding:26px var(--pad) 30px}
+@media(min-width:860px){.rec-i+.rec-i{border-left:1px solid var(--line)}}
+@media(max-width:859px){.rec-i+.rec-i{border-top:1px solid var(--line)}}
+.rec-k{font-size:12.5px;color:var(--tx-3);margin-bottom:6px}
+.rec-v{font-size:15.5px;font-weight:600;color:#DCDCD9;line-height:1.45}
 
-  .header-right { display: flex; align-items: center; gap: 12px; }
-  .lang-toggle {
-    display: inline-flex; align-items: center;
-    border: 1px solid var(--ink-200);
-    border-radius: 8px;
-    padding: 4px;
-    background: #fff;
-    font-size: 12px; font-weight: 600;
-    overflow: hidden;
-  }
-  .lang-toggle button {
-    padding: 6px 12px;
-    border-radius: 5px;
-    color: var(--ink-500);
-    transition: all .2s ease;
-    font-family: inherit; font-weight: 600;
-  }
-  .lang-toggle button.active {
-    background: var(--navy-800);
-    color: #fff;
-  }
-  .lang-toggle button:not(.active):hover { color: var(--navy-800); }
+/* ---------------- statement (word fill) ---------------- */
+.stmt{padding:clamp(96px,14vw,200px) var(--pad)}
+.stmt p{font-size:clamp(26px,3.3vw,50px);font-weight:600;line-height:1.24;letter-spacing:-.035em;max-width:1180px}
+.stmt .w{color:var(--tx);transition:color .25s linear}
+.stmt.ready .w{color:#3A3B3F}
+.stmt.ready .w.on{color:var(--tx)}
 
-  .btn-cta {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--navy-800); color: #fff;
-    padding: 12px 22px; border-radius: 8px;
-    font-size: 14px; font-weight: 600;
-    transition: all .2s ease;
-    box-shadow: 0 8px 24px -8px rgba(15,31,68,0.4);
-  }
-  .btn-cta:hover {
-    background: var(--navy-700); transform: translateY(-1px);
-    box-shadow: 0 12px 28px -8px rgba(15,31,68,0.5);
-  }
-  .btn-cta.btn-cyan { background: var(--cyan-500); color: var(--navy-900); }
-  .btn-cta.btn-cyan:hover { background: var(--cyan-400); }
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 8px;
-    border: 1.5px solid rgba(255,255,255,0.25); color: #fff;
-    padding: 12px 22px; border-radius: 8px;
-    font-size: 14px; font-weight: 600; transition: all .2s;
-    background: rgba(255,255,255,0.02);
-  }
-  .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
+/* ---------------- split ---------------- */
+.split{display:grid;grid-template-columns:1fr;min-height:min(92vh,880px)}
+@media(min-width:960px){.split{grid-template-columns:1fr 1fr}}
+.split-media{position:relative;overflow:hidden;min-height:440px;background:#1A1B1E}
+.split-body{display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,7vw,96px) var(--pad)}
+@media(min-width:960px){.split-body{padding-left:clamp(48px,5.5vw,96px)}}
+.tag{display:inline-flex;align-self:flex-start;font-size:12px;font-weight:500;color:#CFCFCC;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(47,143,230,.55);margin-bottom:22px}
+.h2{font-size:clamp(26px,2.5vw,38px);font-weight:600;line-height:1.16;letter-spacing:-.03em;margin-bottom:20px}
+.h2 .g{color:var(--tx-2)}
+.lead{font-size:clamp(15px,1.15vw,17px);color:var(--tx-2);line-height:1.62;max-width:600px;margin-bottom:30px}
+.list{list-style:none;border-top:1px solid var(--line);max-width:660px;margin-bottom:30px}
+.list li{display:flex;gap:10px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#C9C9C6}
+.list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--blue);flex-shrink:0;transform:translateY(-2px)}
+.list li .d{margin-left:auto;color:var(--tx-3);font-size:13px}
+.more{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-size:14.5px;font-weight:600;
+  padding-bottom:4px;border-bottom:1px solid #fff;transition:gap .2s}
+.more:hover{gap:11px}
 
-  .hero {
-    position: relative;
-    background: radial-gradient(ellipse at top right, #0F1F44 0%, #08102B 50%, #04081A 100%);
-    color: #fff; padding: 100px 0 120px; overflow: hidden;
-  }
-  .hero-grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 60% at center, #000 30%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at center, #000 30%, transparent 80%);
-  }
-  .hero-glow-1 {
-    position: absolute; top: -200px; right: -200px; width: 700px; height: 700px;
-    background: radial-gradient(circle, rgba(0,168,225,0.18) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  .hero-glow-2 {
-    position: absolute; bottom: -300px; left: -200px; width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(30,58,138,0.4) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  .hero-svg {
-    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
-    width: 720px; height: 720px; opacity: 0.85; pointer-events: none;
-  }
-  @media (max-width: 1024px) { .hero-svg { opacity: 0.18; right: -240px; } }
-  .hero-svg .ring { transform-origin: 360px 360px; }
-  .hero-svg .ring-1 { animation: rotate-slow 60s linear infinite; }
-  .hero-svg .ring-2 { animation: rotate-slow-rev 80s linear infinite; }
-  .hero-svg .ring-3 { animation: rotate-slow 100s linear infinite; }
-  .hero-svg .scan-line { animation: scan 4s ease-in-out infinite; }
-  .hero-svg .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
-  @keyframes rotate-slow { to { transform: rotate(360deg); } }
-  @keyframes rotate-slow-rev { to { transform: rotate(-360deg); } }
-  @keyframes scan {
-    0%, 100% { opacity: 0.2; transform: translateY(-40px); }
-    50% { opacity: 1; transform: translateY(40px); }
-  }
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 0.4; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.4); }
-  }
+/* lit wall still-life (certificates as physical objects) */
+.wall{position:absolute;inset:0;
+  background:
+    linear-gradient(122deg, transparent 30%, rgba(236,224,200,.16) 46%, rgba(236,224,200,.26) 52%, rgba(236,224,200,.08) 62%, transparent 72%),
+    linear-gradient(180deg,#2A2A2B 0%, #1E1E1F 62%, #2B2925 62.2%, #23211E 100%)}
+.docs{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:5%;width:76%}
+.doc{flex:1;background:#fff;aspect-ratio:487/690;box-shadow:0 30px 40px -18px rgba(0,0,0,.7), 0 2px 0 rgba(0,0,0,.25);overflow:hidden}
+.doc img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.02)}
+.doc:first-child{transform:rotate(-1.4deg) translateY(4%)}
+.doc:last-child{transform:rotate(1deg)}
 
-  .hero-ticker {
-    position: relative; z-index: 2;
-    display: flex; align-items: center; gap: 16px;
-    padding: 12px 18px; background: rgba(0,168,225,0.08);
-    border: 1px solid rgba(0,168,225,0.25); border-radius: 999px;
-    font-size: 13px; font-weight: 500; color: var(--cyan-300);
-    margin-bottom: 32px; width: max-content; max-width: 100%; flex-wrap: wrap;
-  }
-  .hero-ticker-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--cyan-400); animation: pulse-dot 2s ease-in-out infinite;
-  }
-  .hero-ticker strong { color: #fff; font-weight: 600; }
-  .hero-ticker .sep { width: 1px; height: 12px; background: rgba(255,255,255,0.2); }
+/* ---------------- pinned scene (sticky stage, frames crossfade with scroll) ---------------- */
+.pin{position:relative}
+.pin-stage{display:grid;grid-template-columns:1fr}
+@media(min-width:960px){
+  .pin{height:300vh}
+  .pin-stage{position:sticky;top:0;height:100vh;grid-template-columns:1fr 1fr}
+}
+.pin .split-media{min-height:440px}
+@media(min-width:960px){.pin .split-media{min-height:0;height:100%}}
+.frame{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.frame.f0{opacity:1}
+@media(max-width:959px){.frame.f0{opacity:0}.frame.f2{opacity:1}}
+.tile-bg,.contact-bg{overflow:hidden}
+.solo{position:absolute;left:50%;top:47%;width:min(46%,320px);aspect-ratio:487/690;background:#fff;
+  transform:translate(-50%,-50%) rotate(-1deg);box-shadow:0 34px 46px -18px rgba(0,0,0,.75),0 2px 0 rgba(0,0,0,.25);overflow:hidden}
+.solo img{width:100%;height:100%;object-fit:cover}
+.frame-cap{position:absolute;right:28px;bottom:28px;font-size:12.5px;color:#BDBDBA;z-index:2}
+.pin-prog{display:none}
+@media(min-width:960px){
+  .pin-prog{display:flex;gap:6px;margin-bottom:26px}
+  .pin-prog i{display:block;width:28px;height:2px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+  .pin-prog i b{position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+}
+.list li{transition:color .4s ease}
+.list li .d{transition:color .4s ease}
+@media(min-width:960px){
+  .pin .list li{color:#5E5F63}
+  .pin .list li::before{background:#3A3B40;transition:background .4s ease}
+  .pin .list li.on{color:#EDEDEB}
+  .pin .list li.on::before{background:var(--blue)}
+  .pin .list li.on .d{color:#9A9A97}
+}
 
-  .hero-content { position: relative; z-index: 2; max-width: 800px; }
-  .hero h1 {
-    font-size: clamp(40px, 5.5vw, 72px);
-    font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
-    margin-bottom: 32px;
-  }
-  .hero h1 .accent {
-    background: linear-gradient(90deg, var(--cyan-400), var(--cyan-300));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .hero-sub {
-    font-size: clamp(17px, 1.4vw, 20px); line-height: 1.7;
-    color: rgba(255,255,255,0.72); max-width: 620px; margin-bottom: 44px;
-  }
-  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+/* parallax images */
+[data-par]{will-change:transform}
 
-  .hero-bottom-strip {
-    margin-top: 96px; position: relative; z-index: 2;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px; overflow: hidden;
-  }
-  @media (max-width: 768px) { .hero-bottom-strip { grid-template-columns: repeat(2, 1fr); } }
-  .hero-metric { background: rgba(8,16,43,0.6); padding: 28px 24px; transition: background .2s ease; }
-  .hero-metric:hover { background: rgba(15,31,68,0.7); }
-  .hero-metric-num {
-    font-size: 36px; font-weight: 800; color: var(--cyan-400);
-    letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px;
-  }
-  .hero-metric-label { font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 0.02em; }
+/* ---------------- numbers ---------------- */
+.nums{display:grid;grid-template-columns:1fr;padding:clamp(80px,10vw,140px) var(--pad);gap:56px}
+@media(min-width:860px){.nums{grid-template-columns:1fr 1fr}}
+.n{text-align:center}
+.n-v{font-size:clamp(52px,7.4vw,112px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-bottom:18px;
+  background:linear-gradient(90deg,#9E9E9B 0%,#F2F2EF 42%,#F2F2EF 62%,#8FB8F0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.n:last-child .n-v{background:linear-gradient(90deg,#9E9E9B 0%,#F2F2EF 42%,#F2F2EF 62%,#E8A49A 100%);-webkit-background-clip:text;background-clip:text}
+.n-k{font-size:14.5px;font-weight:600;color:#DCDCD9;margin-bottom:4px}
+.n-d{font-size:13.5px;color:var(--tx-3)}
 
-  .section { padding: 120px 0; position: relative; }
-  @media (max-width: 768px) { .section { padding: 72px 0; } }
-  .section-bg-light { background: var(--ink-50); }
-  .section-bg-dark { background: var(--navy-950); color: #fff; }
-  .section-head { max-width: 720px; margin: 0 auto 72px; text-align: center; }
-  .section-head h2 {
-    font-size: clamp(32px, 3.6vw, 50px);
-    font-weight: 800; letter-spacing: -0.025em;
-    color: var(--navy-900); margin-bottom: 20px; line-height: 1.1;
-  }
-  .section-head.dark h2 { color: #fff; }
-  .section-head p { color: var(--ink-500); font-size: 18px; line-height: 1.65; }
-  .section-head.dark p { color: rgba(255,255,255,0.65); }
+/* ---------------- tiles ---------------- */
+.tiles{display:grid;grid-template-columns:1fr}
+@media(min-width:960px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{position:relative;min-height:min(86vh,820px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(28px,3vw,48px) var(--pad) 92px}
+.tile-bg{position:absolute;inset:0}
+.tile-bg img{width:100%;height:100%;object-fit:cover}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,10,11,.82) 100%);pointer-events:none}
+.tile-in{position:relative;z-index:2}
+.tile h3{font-size:clamp(26px,2.5vw,38px);font-weight:600;letter-spacing:-.03em;margin-bottom:10px}
+.tile p{font-size:clamp(14.5px,1.1vw,16.5px);color:#D4D4D1;line-height:1.5;max-width:440px;margin-bottom:22px}
+.tile .more{border-color:rgba(255,255,255,.8)}
 
-  .trust-strip { background: #fff; border-bottom: 1px solid var(--ink-200); padding: 28px 0; }
-  .trust-strip-inner {
-    display: flex; flex-wrap: wrap; align-items: center;
-    justify-content: center; gap: 24px 40px;
-  }
-  .trust-item {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 13px; font-weight: 500; color: var(--ink-600);
-  }
-  .trust-item svg { color: var(--cyan-500); flex-shrink: 0; }
-  .trust-item strong { color: var(--navy-900); font-weight: 700; }
+.dunoid-bg{background:#F2C230}
+.dunoid-bg img{object-fit:cover;object-position:50% 40%;transform:scale(1.04)}
 
-  .cards-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
-  }
-  .feature-card {
-    background: #fff; border: 1px solid var(--ink-200); border-radius: 14px;
-    padding: 32px 28px; position: relative; overflow: hidden;
-    transition: all .35s cubic-bezier(.16,1,.3,1);
-  }
-  .feature-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--cyan-500), var(--cyan-300));
-    transform: scaleX(0); transform-origin: left;
-    transition: transform .4s ease;
-  }
-  .feature-card:hover {
-    transform: translateY(-4px); border-color: var(--cyan-500);
-    box-shadow: 0 24px 48px -16px rgba(15,31,68,0.16);
-  }
-  .feature-card:hover::before { transform: scaleX(1); }
-  .feature-icon {
-    width: 52px; height: 52px;
-    background: linear-gradient(135deg, #E0F2FE, #BAE6FD);
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 24px; color: var(--navy-800);
-  }
-  .feature-card h3 {
-    font-size: 19px; font-weight: 700; color: var(--navy-900);
-    margin-bottom: 12px; letter-spacing: -0.01em;
-  }
-  .feature-card p { color: var(--ink-500); font-size: 14.5px; line-height: 1.65; }
+/* PC Logon sign-in screen (illustrative) */
+.logon{background:radial-gradient(120% 90% at 50% 0%, #2A2D33 0%, #17181B 62%)}
+.ls{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:14%}
+.ls-clock{position:absolute;top:9%;left:8%;font-size:clamp(42px,5vw,72px);font-weight:300;letter-spacing:-.03em;color:#E9E9E6;line-height:1}
+.ls-date{position:absolute;top:calc(9% + clamp(48px,5.6vw,80px));left:8%;font-size:14px;color:#B8B8B5}
+.ls-av{width:92px;height:92px;border-radius:50%;background:#3A3D44;display:grid;place-items:center;margin-bottom:16px}
+.ls-av svg{width:44px;height:44px}
+.ls-name{font-size:18px;font-weight:600;margin-bottom:22px}
+.ls-box{width:min(300px,70%);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:16px 18px;display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.04);position:relative;overflow:hidden}
+.ls-box svg{width:26px;height:26px;flex-shrink:0}
+.ls-box b{display:block;font-size:13.5px;font-weight:600}
+.ls-box span{display:block;font-size:12px;color:#A8A8A5}
+.ls-box::after{content:'';position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);
+  top:0;animation:sweep 2.6s ease-in-out infinite}
+@keyframes sweep{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
+/* apps */
+.apps-h{padding:clamp(72px,9vw,128px) var(--pad) clamp(28px,3vw,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.apps-h p{color:var(--tx-2);font-size:15px;max-width:420px;line-height:1.55}
+.app-bg{position:absolute;inset:0;overflow:hidden}
+.yeol{background:radial-gradient(90% 70% at 50% 18%,#1F4B44 0%,#11201E 55%,#0E1112 100%)}
+.cats{background:radial-gradient(90% 70% at 50% 18%,#5A3A24 0%,#2A1D15 55%,#121011 100%)}
+.phones{position:relative;z-index:2;height:clamp(300px,46vh,460px);display:flex;gap:18px;justify-content:center;margin:clamp(24px,4vw,56px) 0 clamp(36px,4vw,56px)}
+.tile.app{justify-content:space-between}
+.phone{height:100%;aspect-ratio:9/19.5;border-radius:26px;padding:7px;background:#0D0D0E;box-shadow:0 30px 60px -18px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08);
+  transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:20px;display:block;background:#fff}
+.phone:first-child{transform:translateY(22px) rotate(-3deg)}
+.phone:last-child{transform:translateY(-6px) rotate(2.5deg)}
+.tile:hover .phone:first-child{transform:translateY(10px) rotate(-4deg)}
+.tile:hover .phone:last-child{transform:translateY(-18px) rotate(3.5deg)}
+.app-id{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.app-id img{width:44px;height:44px;border-radius:11px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.app-id span{font-size:12.5px;color:#BDBDBA;letter-spacing:.01em}
+@media(max-width:959px){
+  .tile{min-height:720px}
+  .phones{height:340px;gap:12px}
+  .tile.app{min-height:0}
+  .ls{justify-content:flex-start;padding:180px 0 0}
+}
 
-  .tech-detail-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-  @media (min-width: 1024px) { .tech-detail-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
-  .tech-detail {
-    background: #fff; border-radius: 20px; padding: 48px 40px;
-    border: 1px solid var(--ink-200); position: relative; overflow: hidden;
-  }
-  .tech-detail-num {
-    position: absolute; top: 36px; right: 36px;
-    font-size: 11px; font-weight: 700; color: var(--ink-300); letter-spacing: 0.15em;
-  }
-  .tech-detail-icon {
-    width: 64px; height: 64px; background: var(--navy-900); border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 28px; color: var(--cyan-400);
-  }
-  .tech-detail h3 {
-    font-size: 30px; font-weight: 800; color: var(--navy-900);
-    margin-bottom: 8px; letter-spacing: -0.02em;
-  }
-  .tech-detail-en {
-    font-size: 13px; color: var(--cyan-500); margin-bottom: 24px;
-    letter-spacing: 0.06em; font-weight: 600;
-  }
-  .tech-detail-desc {
-    color: var(--ink-700); font-size: 15.5px; line-height: 1.75; margin-bottom: 28px;
-  }
-  .tech-metrics {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    margin-bottom: 28px; padding: 20px;
-    background: var(--ink-50); border-radius: 12px;
-  }
-  .tech-metric-val {
-    font-size: 22px; font-weight: 800; color: var(--navy-800);
-    letter-spacing: -0.02em; margin-bottom: 4px;
-  }
-  .tech-metric-lbl {
-    font-size: 11px; color: var(--ink-500);
-    letter-spacing: 0.04em; text-transform: uppercase;
-  }
-  .tech-features {
-    list-style: none; display: grid; gap: 10px;
-    padding-top: 24px; border-top: 1px solid var(--ink-200);
-  }
-  .tech-features li {
-    display: flex; align-items: flex-start; gap: 10px;
-    font-size: 14.5px; color: var(--ink-700);
-  }
-  .tech-features li svg { flex-shrink: 0; margin-top: 3px; color: var(--cyan-500); }
+/* ---------------- section head ---------------- */
+.sh{padding:clamp(72px,8vw,112px) var(--pad) clamp(32px,3.4vw,48px)}
+.sh h2{font-size:clamp(28px,2.8vw,42px);font-weight:600;letter-spacing:-.035em}
 
-  .solutions-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-  @media (min-width: 900px) { .solutions-grid { grid-template-columns: repeat(3, 1fr); } }
-  .solution-card {
-    background: #fff; border: 1px solid var(--ink-200);
-    border-radius: 16px; padding: 36px 32px;
-    transition: all .35s ease; display: flex; flex-direction: column;
-  }
-  .solution-card:hover {
-    border-color: var(--cyan-500); transform: translateY(-4px);
-    box-shadow: 0 24px 48px -16px rgba(15,31,68,0.18);
-  }
-  .solution-icon {
-    width: 48px; height: 48px; background: var(--navy-900); color: var(--cyan-400);
-    border-radius: 12px; display: flex; align-items: center; justify-content: center;
-    margin-bottom: 24px;
-  }
-  .solution-card h3 {
-    font-size: 20px; font-weight: 700; color: var(--navy-900);
-    margin-bottom: 12px; letter-spacing: -0.01em;
-  }
-  .solution-card p {
-    color: var(--ink-600); font-size: 14.5px; line-height: 1.7;
-    flex: 1; margin-bottom: 20px;
-  }
-  .tag-row {
-    display: flex; flex-wrap: wrap; gap: 6px;
-    padding-top: 20px; border-top: 1px solid var(--ink-200);
-  }
-  .tag {
-    font-size: 11px; font-weight: 600; padding: 5px 10px;
-    background: var(--ink-100); color: var(--ink-700); border-radius: 5px;
-  }
-  .tag.primary { background: rgba(0,168,225,0.1); color: var(--navy-800); }
+/* ---------------- cards (recognition) ---------------- */
+.cards{display:grid;grid-template-columns:1fr;gap:14px;padding:0 var(--pad) clamp(96px,10vw,140px)}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#1C1D20;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.card-bg{position:absolute;inset:0}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,10,11,.86));pointer-events:none}
+.card-in{position:relative;z-index:2}
+.card-k{font-size:12.5px;color:#BDBDBA;margin-bottom:6px}
+.card h4{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em}
+.card .wall{background:
+  linear-gradient(125deg, transparent 26%, rgba(236,224,200,.14) 44%, rgba(236,224,200,.22) 51%, rgba(236,224,200,.06) 62%, transparent 74%),
+  linear-gradient(180deg,#29292A,#1C1C1D)}
+.card .doc1{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-1deg);width:58%;aspect-ratio:487/690;background:#fff;
+  box-shadow:0 26px 36px -16px rgba(0,0,0,.75);overflow:hidden;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .doc1{transform:translate(-50%,-52%) rotate(0deg)}
+.card .doc1 img{width:100%;height:100%;object-fit:cover}
+.kc{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;padding-bottom:18%}
+.kc-mark{font-size:clamp(64px,7vw,96px);font-weight:700;letter-spacing:-.04em;line-height:1;color:#ECECE9}
+.kc-no{font-size:13px;color:#A8A8A5;letter-spacing:.06em}
 
-  .industries-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1px; background: var(--ink-200);
-    border-radius: 16px; overflow: hidden; border: 1px solid var(--ink-200);
-  }
-  .industry-card { background: #fff; padding: 32px 28px; transition: background .2s ease; }
-  .industry-card:hover { background: var(--ink-50); }
-  .industry-icon {
-    width: 44px; height: 44px;
-    background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
-    color: var(--cyan-400); border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 20px;
-  }
-  .industry-card h4 {
-    font-size: 17px; font-weight: 700; color: var(--navy-900); margin-bottom: 8px;
-  }
-  .industry-card p { font-size: 13.5px; color: var(--ink-500); line-height: 1.6; }
+/* ---------------- company ---------------- */
+.co{display:grid;grid-template-columns:1fr;gap:48px;padding:0 var(--pad) clamp(96px,10vw,140px);align-items:center}
+@media(min-width:960px){.co{grid-template-columns:1fr 1fr;gap:5vw}}
+.co .lead{color:#B4B4B1;max-width:560px}
+.co-img{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:1/1;background:#1C1B19}
+@media(max-width:959px){.co-img{aspect-ratio:4/3}}
+.co-img img{width:100%;height:100%;object-fit:cover;object-position:38% 72%}
+.facts{border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.fact dt{color:var(--tx-3)}
+.fact dd{color:#DCDCD9}
 
-  .cap-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1px; background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 18px; overflow: hidden;
-  }
-  .cap-card { background: rgba(8,16,43,0.6); padding: 36px 32px; transition: background .2s ease; }
-  .cap-card:hover { background: rgba(15,31,68,0.85); }
-  .cap-num {
-    font-size: 13px; font-weight: 700; color: var(--cyan-400);
-    letter-spacing: 0.15em; margin-bottom: 16px;
-  }
-  .cap-card h4 { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 12px; }
-  .cap-card p {
-    font-size: 14px; color: rgba(255,255,255,0.6);
-    line-height: 1.65; margin-bottom: 16px;
-  }
-  .cap-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .cap-tag {
-    font-size: 11px; font-weight: 600; padding: 4px 10px;
-    background: rgba(0,168,225,0.12); color: var(--cyan-300); border-radius: 4px;
-  }
+/* ---------------- history ---------------- */
+.hist{padding:0 var(--pad) clamp(96px,10vw,140px)}
+.yr{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media(min-width:860px){.yr{grid-template-columns:220px 1fr}}
+.yr-y{font-size:clamp(26px,2.4vw,36px);font-weight:600;letter-spacing:-.03em;padding:22px 0 8px;color:#DCDCD9}
+.yr-l{list-style:none}
+.yr-l li{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:#CFCFCC}
+.yr-l li:last-child{border-bottom:0}
+.yr-l li .m{color:var(--tx-3)}
+.yr-l li.key{color:#fff;font-weight:600}
+.yr-l li.key .m{color:var(--blue)}
 
-  .process-steps { display: grid; grid-template-columns: 1fr; gap: 24px; }
-  @media (min-width: 768px) { .process-steps { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
-  .process-step {
-    background: #fff; border: 1px solid var(--ink-200);
-    border-radius: 14px; padding: 32px 24px;
-  }
-  .process-step-num {
-    width: 36px; height: 36px; background: var(--navy-900); color: var(--cyan-400);
-    border-radius: 8px; display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 700; margin-bottom: 20px;
-  }
-  .process-step h4 {
-    font-size: 16px; font-weight: 700; color: var(--navy-900); margin-bottom: 8px;
-  }
-  .process-step p { font-size: 13.5px; color: var(--ink-500); line-height: 1.6; }
+/* ---------------- contact ---------------- */
+.contact{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr;gap:40px;padding:clamp(120px,14vw,200px) var(--pad);border-top:1px solid var(--line)}
+@media(min-width:960px){.contact{grid-template-columns:1fr 1fr;gap:6vw}}
+.contact > *{position:relative;z-index:2}
+.contact-bg{position:absolute !important;inset:0;z-index:0 !important}
+.contact-bg img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.contact-bg::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(17,18,20,.72) 0%,rgba(17,18,20,.86) 50%,rgba(17,18,20,.94) 100%)}
+.contact .h2{margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:12px 16px;border-radius:5px;transition:background .2s}
+.btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:#4A9FEC}
+.btn-d{background:var(--pill)}.btn-d:hover{background:#34353A}
+.facts a{border-bottom:1px solid var(--line-2);transition:border-color .2s}
+.facts a:hover{border-color:#fff}
 
-  .about-grid { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: start; }
-  @media (min-width: 900px) { .about-grid { grid-template-columns: 1.1fr 1fr; gap: 80px; } }
-  .about-text h2 {
-    font-size: clamp(32px, 3.4vw, 46px); font-weight: 800;
-    color: var(--navy-900); letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 28px;
-  }
-  .about-text p {
-    font-size: 16px; line-height: 1.85;
-    color: var(--ink-700); margin-bottom: 18px;
-  }
-  .about-text p strong { color: var(--navy-900); font-weight: 600; }
-  .about-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .stat-card {
-    background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
-    color: #fff; border-radius: 14px; padding: 32px 28px;
-    position: relative; overflow: hidden;
-  }
-  .stat-card::after {
-    content: ''; position: absolute; bottom: -50px; right: -50px;
-    width: 140px; height: 140px;
-    background: radial-gradient(circle, rgba(0,168,225,0.3) 0%, transparent 70%);
-  }
-  .stat-num {
-    font-size: 40px; font-weight: 800; color: var(--cyan-400);
-    margin-bottom: 6px; letter-spacing: -0.03em;
-  }
-  .stat-label { font-size: 13px; color: rgba(255,255,255,0.6); }
+/* ---------------- footer ---------------- */
+.ftr{padding:clamp(64px,8vw,110px) var(--pad) 28px;border-top:1px solid var(--line)}
+.ftr-big{font-size:clamp(34px,6.4vw,104px);font-weight:600;letter-spacing:-.045em;line-height:1;color:#2A2B2F;margin-bottom:clamp(40px,6vw,80px)}
+.ftr-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:13px;color:var(--tx-3)}
+.ftr-row nav{display:flex;flex-wrap:wrap;gap:18px}
+.ftr-row nav a:hover{color:#fff}
 
-  .mission-vision {
-    margin-top: 80px; display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
-  }
-  .mv-card {
-    background: #fff; padding: 36px; border-radius: 14px;
-    border: 1px solid var(--ink-200); border-left: 4px solid var(--cyan-500);
-  }
-  .mv-card h3 {
-    font-size: 22px; font-weight: 700; color: var(--navy-900); margin-bottom: 20px;
-  }
-  .mv-card ul { list-style: none; display: grid; gap: 12px; }
-  .mv-card li {
-    color: var(--ink-700); font-size: 15px; line-height: 1.5;
-    padding-left: 18px; position: relative;
-  }
-  .mv-card li::before {
-    content: ''; position: absolute; left: 0; top: 10px;
-    width: 6px; height: 6px; border-radius: 50%; background: var(--cyan-500);
-  }
-
-  .cert-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 28px; max-width: 900px; margin: 0 auto;
-  }
-  .cert-card {
-    background: #fff; border: 1px solid var(--ink-200);
-    border-radius: 16px; overflow: hidden; transition: all .3s ease;
-  }
-  .cert-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(15,31,68,0.18); }
-  .cert-card-img-wrap {
-    background: var(--ink-100); padding: 36px;
-    display: flex; align-items: center; justify-content: center; min-height: 320px;
-  }
-  .cert-card-img-wrap img { max-height: 260px; width: auto; object-fit: contain; }
-  .cert-card-body {
-    padding: 24px; border-top: 1px solid var(--ink-200); text-align: center;
-  }
-  .cert-card-body h4 {
-    font-size: 17px; font-weight: 700; color: var(--navy-900); margin-bottom: 6px;
-  }
-  .cert-card-body p { font-size: 13px; color: var(--ink-500); }
-
-  .product-card {
-    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 60%, var(--navy-700) 100%);
-    color: #fff; border-radius: 24px; padding: 64px;
-    display: grid; grid-template-columns: 1fr; gap: 48px;
-    align-items: center; position: relative; overflow: hidden;
-  }
-  @media (min-width: 900px) { .product-card { grid-template-columns: 1fr 1fr; padding: 80px; gap: 64px; } }
-  @media (max-width: 600px) { .product-card { padding: 40px 28px; } }
-  .product-card::before {
-    content: ''; position: absolute; top: -100px; right: -100px;
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(0,168,225,0.2) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  .product-content { position: relative; z-index: 2; }
-  .product-tag {
-    display: inline-block; background: var(--cyan-500); color: var(--navy-900);
-    padding: 6px 14px; border-radius: 5px;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; margin-bottom: 24px;
-  }
-  .product-card h3 {
-    font-size: clamp(40px, 5vw, 60px); font-weight: 800;
-    letter-spacing: -0.03em; line-height: 1; margin-bottom: 28px;
-  }
-  .product-card p {
-    font-size: 16px; line-height: 1.75;
-    color: rgba(255,255,255,0.75); margin-bottom: 36px; max-width: 480px;
-  }
-  .product-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-  .product-img-wrap {
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 14px; padding: 24px; position: relative; z-index: 2;
-  }
-  .product-img-wrap img { border-radius: 10px; width: 100%; }
-
-  .timeline {
-    max-width: 760px; margin: 0 auto;
-    position: relative; padding-left: 32px;
-  }
-  .timeline::before {
-    content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--cyan-500) 0%, var(--cyan-300) 70%, var(--ink-200) 100%);
-  }
-  .tl-item { position: relative; padding-bottom: 36px; }
-  .tl-item:last-child { padding-bottom: 0; }
-  .tl-item::before {
-    content: ''; position: absolute; left: -32px; top: 6px;
-    width: 18px; height: 18px; border-radius: 50%;
-    background: #fff; border: 3px solid var(--cyan-500); z-index: 2;
-  }
-  .tl-item.highlight::before {
-    background: var(--navy-800); border-color: var(--cyan-400);
-    width: 20px; height: 20px; left: -33px; top: 5px;
-    box-shadow: 0 0 0 4px rgba(0,168,225,0.18), 0 0 20px rgba(0,168,225,0.3);
-  }
-  .tl-date {
-    font-size: 13px; font-weight: 700; color: var(--cyan-500); margin-bottom: 6px;
-  }
-  .tl-item.highlight .tl-date { color: var(--navy-800); }
-  .tl-text { font-size: 15.5px; color: var(--ink-900); line-height: 1.55; }
-  .tl-item.highlight .tl-text { font-weight: 700; }
-
-  .cta-section {
-    background: radial-gradient(ellipse at center top, #0F1F44 0%, #04081A 80%);
-    color: #fff; padding: 120px 0; position: relative; overflow: hidden;
-  }
-  .cta-section::before {
-    content: ''; position: absolute; inset: 0;
-    background-image:
-      radial-gradient(circle at 30% 50%, rgba(0,168,225,0.18) 0%, transparent 50%),
-      radial-gradient(circle at 70% 30%, rgba(30,58,138,0.3) 0%, transparent 50%);
-  }
-  .cta-inner {
-    text-align: center; position: relative; z-index: 2;
-    max-width: 760px; margin: 0 auto;
-  }
-  .cta-inner h2 {
-    font-size: clamp(32px, 4.2vw, 56px); font-weight: 800;
-    line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 24px;
-  }
-  .cta-inner p {
-    font-size: 18px; line-height: 1.7;
-    color: rgba(255,255,255,0.7); margin-bottom: 44px;
-  }
-  .cta-buttons {
-    display: flex; flex-wrap: wrap; justify-content: center;
-    gap: 12px; margin-bottom: 64px;
-  }
-  .contact-info {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px; max-width: 760px; margin: 0 auto;
-  }
-  .contact-item {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px; padding: 22px; text-align: left;
-  }
-  .contact-label {
-    font-size: 11px; color: rgba(255,255,255,0.5);
-    letter-spacing: 0.15em; text-transform: uppercase;
-    margin-bottom: 8px; font-weight: 600;
-  }
-  .contact-value { font-size: 15px; color: #fff; font-weight: 500; }
-  .contact-value a { color: var(--cyan-400); }
-
-  .footer { background: var(--navy-950); color: #fff; padding: 88px 0 32px; }
-  .footer-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 48px; padding-bottom: 48px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
-  .footer-brand { max-width: 320px; }
-  .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-  .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.6); }
-  .footer-col h4 {
-    font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 18px;
-    text-transform: uppercase; letter-spacing: 0.1em;
-  }
-  .footer-col p, .footer-col a {
-    font-size: 14px; line-height: 1.85; color: rgba(255,255,255,0.6);
-    display: block; transition: color .2s;
-  }
-  .footer-col a:hover { color: var(--cyan-400); }
-  .footer-bottom {
-    display: flex; flex-wrap: wrap; justify-content: space-between;
-    gap: 12px; padding-top: 32px;
-    font-size: 13px; color: rgba(255,255,255,0.4);
-  }
-
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
+/* ---------------- motion ---------------- */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-in > *{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-in > *:nth-child(2){animation-delay:.12s}
+.hero-in > *:nth-child(3){animation-delay:.24s}
+@supports (animation-timeline: view()){
+  .rv{animation:up linear both;animation-timeline:view();animation-range:entry 5% entry 55%}
+  .zm{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% exit 30%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .stmt.ready .w{color:var(--tx)}
+}
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="#" class="logo-link">
-      <img src="https://static.wixstatic.com/media/596fef_a7f4d4410d4c49ce86cae52ffb7621cd~mv2.png" alt="한국인식기술연구소" class="logo-img">
-    </a>
-    <nav class="nav-menu">
-      <a href="#about" data-en="About">회사소개</a>
-      <a href="#technology" data-en="Technology">핵심기술</a>
-      <a href="#solutions" data-en="Solutions">솔루션</a>
-      <a href="#industries" data-en="Industries">산업적용</a>
-      <a href="#products" data-en="Products">제품</a>
-      <a href="#history" data-en="History">연혁</a>
-    </nav>
-    <div class="header-right">
-      <div class="lang-toggle" role="group" aria-label="Language switch">
-        <button id="lang-ko" class="active" onclick="setLang('ko')">KO</button>
-        <button id="lang-en" onclick="setLang('en')">EN</button>
-      </div>
-      <a href="#contact" class="btn-cta" data-en="Contact us">
-        <span data-en="Contact us">문의하기</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
+<header class="hdr" id="hdr">
+  <a href="#top" class="logo" aria-label="Home"><img src="https://static.wixstatic.com/media/596fef_a7f4d4410d4c49ce86cae52ffb7621cd~mv2.png" alt="한국인식기술연구소"></a>
+  <nav class="pills">
+    <a class="pill" href="#business" data-en="Biometrics">생체인증</a>
+    <a class="pill" href="#products" data-en="Products">제품</a>
+    <a class="pill" href="#apps" data-en="Apps">앱</a>
+    <a class="pill" href="#recognition" data-en="Certification">인증</a>
+    <a class="pill" href="#about" data-en="About">회사</a>
+    <a class="pill" href="#history" data-en="History">연혁</a>
+  </nav>
+  <div class="hdr-r">
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-ko" class="on" onclick="setLang('ko')">KO</button>
+      <button id="lang-en" onclick="setLang('en')">EN</button>
     </div>
+    <a href="#contact" class="cta-top"><i></i><span data-en="Get in touch">문의하기</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i></button>
   </div>
 </header>
 
+<nav class="mnav" id="mnav">
+  <a href="#business" data-en="Biometrics">생체인증</a>
+  <a href="#products" data-en="Products">제품</a>
+  <a href="#apps" data-en="Apps">앱</a>
+  <a href="#recognition" data-en="Certification">인증</a>
+  <a href="#about" data-en="About">회사</a>
+  <a href="#history" data-en="History">연혁</a>
+  <a href="#contact" data-en="Get in touch">문의하기</a>
+</nav>
+
+<a href="mailto:kid@kidtl.com" class="float">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+  <span data-en="Business inquiry">사업 문의</span>
+</a>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-glow-1"></div>
-  <div class="hero-glow-2"></div>
-
-  <svg class="hero-svg" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="g-center" cx="50%" cy="50%">
-        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
-        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="g-scan" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.8"/>
-        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <g class="ring ring-1">
-      <circle cx="360" cy="360" r="320" fill="none" stroke="#00A8E1" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2 6"/>
-      <circle cx="360" cy="40" r="3" fill="#38BDF8"/>
-      <circle cx="680" cy="360" r="2.5" fill="#38BDF8" opacity="0.7"/>
-    </g>
-    <g class="ring ring-2">
-      <circle cx="360" cy="360" r="250" fill="none" stroke="#00A8E1" stroke-width="0.8" stroke-opacity="0.35"/>
-      <circle cx="360" cy="110" r="2.5" fill="#38BDF8" opacity="0.6"/>
-      <circle cx="610" cy="360" r="3" fill="#7DD3FC"/>
-    </g>
-    <g class="ring ring-3">
-      <circle cx="360" cy="360" r="180" fill="none" stroke="#00A8E1" stroke-width="1" stroke-opacity="0.5"/>
-      <circle cx="540" cy="360" r="3.5" fill="#38BDF8"/>
-    </g>
-    <circle cx="360" cy="360" r="120" fill="url(#g-center)" opacity="0.5"/>
-    <g stroke="#00A8E1" stroke-width="1.5" fill="none" stroke-opacity="0.55">
-      <path d="M 230 360 Q 360 220 490 360 Q 360 500 230 360"/>
-      <path d="M 255 360 Q 360 245 465 360 Q 360 475 255 360"/>
-      <path d="M 280 360 Q 360 270 440 360 Q 360 450 280 360"/>
-      <path d="M 305 360 Q 360 295 415 360 Q 360 425 305 360"/>
-      <path d="M 330 360 Q 360 320 390 360 Q 360 400 330 360"/>
-    </g>
-    <g fill="#38BDF8" class="pulse-dot">
-      <circle cx="360" cy="360" r="4"/>
-    </g>
-    <rect class="scan-line" x="200" y="358" width="320" height="2" fill="url(#g-scan)" opacity="0.6"/>
-  </svg>
-
-  <div class="container hero-content">
-    <div class="hero-ticker">
-      <span class="hero-ticker-dot"></span>
-      <span data-en="<strong>KISA</strong> Certified"><strong>KISA</strong> 인증</span>
-      <span class="sep"></span>
-      <span data-en="Finger Vein <strong>EER &lt;1%</strong>">지정맥 <strong>EER &lt;1%</strong></span>
-      <span class="sep"></span>
-      <span data-en="Face <strong>EER &lt;1%</strong>">얼굴인식 <strong>EER &lt;1%</strong></span>
-      <span class="sep"></span>
-      <span data-en="In-house R&amp;D">자체 R&amp;D</span>
-    </div>
+  <div class="hero-media" id="heroMedia"><img class="hero-img" src="https://images.unsplash.com/photo-1685021342912-9da834d3c49d?auto=format&fit=crop&w=2000&q=78" alt="" fetchpriority="high"></div>
+  <div class="hero-light"></div>
+  <div class="hero-dim" id="heroDim"></div>
+  <div class="hero-shadow"></div>
+  <div class="hero-in px">
     <h1>
-      <span data-en="From algorithm to module, to software">알고리즘부터 모듈, SW까지</span><br>
-      <span class="accent" data-en="Integrated Biometric R&amp;D">생체인증 통합 R&amp;D</span>
+      <span data-en="Biometrics, from algorithm to product.">생체인증, 알고리즘부터 제품까지.</span><br>
+      <span class="g" data-en="Korea Identification Develab.">한국인식기술연구소.</span>
     </h1>
-    <p class="hero-sub" data-en="KISA-certified finger vein and face recognition algorithms, full-stack Windows PC authentication systems, and native mobile apps — all biometric authentication needs handled by a single company.">
-      KISA 인증 지정맥·얼굴인식 알고리즘, Windows PC 인증 시스템 풀스택, 모바일 앱 개발까지 — 한 회사가 책임지는 생체 물리인증의 모든 것.
-    </p>
-    <div class="hero-ctas">
-      <a href="#products" class="btn-cta btn-cyan">
-        <span data-en="Explore products &amp; tech">제품·기술 둘러보기</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-      <a href="#contact" class="btn-ghost" data-en="Business inquiry">사업 문의</a>
-    </div>
-
-    <div class="hero-bottom-strip">
-      <div class="hero-metric">
-        <div class="hero-metric-num" data-en="2">2건</div>
-        <div class="hero-metric-label" data-en="KISA-certified algorithms">KISA 알고리즘 인증</div>
-      </div>
-      <div class="hero-metric">
-        <div class="hero-metric-num">&lt;1%</div>
-        <div class="hero-metric-label" data-en="EER performance">EER 성능</div>
-      </div>
-      <div class="hero-metric">
-        <div class="hero-metric-num" data-en="300K/yr">30만대</div>
-        <div class="hero-metric-label" data-en="Annual module supply">연 모듈 공급규모</div>
-      </div>
-      <div class="hero-metric">
-        <div class="hero-metric-num">4 stack</div>
-        <div class="hero-metric-label">AI · Embedded · PC · Mobile</div>
-      </div>
+    <p data-en="We build finger vein and face recognition algorithms, PC Logon systems, embedded boards and mobile apps — ourselves.">지정맥·얼굴인식 알고리즘과 PC Logon 시스템,<br>임베디드 보드와 모바일 앱을 직접 만듭니다.</p>
+    <div class="badges">
+      <span class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 19.3 5 15.5 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span data-en="KISA performance tested">KISA 성능시험 통과</span>
+      </span>
+      <span class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+        <span data-en="Corporate R&amp;D center">기업부설연구소</span>
+      </span>
     </div>
   </div>
 </section>
 
-<div class="trust-strip">
-  <div class="container">
-    <div class="trust-strip-inner">
-      <div class="trust-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v5c0 5 4 9 9 10 5-1 9-5 9-10V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
-        <span data-en="<strong>KISA</strong> Korea Internet Security Agency Certified"><strong>KISA</strong> 한국인터넷진흥원 성능인증</span>
+<div class="over">
+<!-- ============ RECOGNITION STRIP ============ -->
+<section class="rec">
+  <div class="rec-i">
+    <div class="rec-k" data-en="Korea Internet &amp; Security Agency">한국인터넷진흥원</div>
+    <div class="rec-v" data-en="Finger vein and face recognition algorithms passed the biometric performance test">지정맥·얼굴인식 알고리즘 바이오인식 성능시험 통과</div>
+  </div>
+  <div class="rec-i">
+    <div class="rec-k" data-en="Korea Industrial Technology Association">한국산업기술진흥협회</div>
+    <div class="rec-v" data-en="Corporate R&amp;D center approved">기업부설연구소 승인</div>
+  </div>
+  <div class="rec-i">
+    <div class="rec-k" data-en="Gyeonggi Province">경기도</div>
+    <div class="rec-v" data-en="Selected for the technology development program">기술개발사업 선정</div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="stmt" id="stmt">
+  <p data-en="We build algorithms that recognize people by the veins inside a finger and by their face — and put them into products that are actually used.">우리는 손가락 속 정맥과 얼굴로 사람을 알아보는 알고리즘을 만들고, 그것을 실제로 쓰이는 제품에 담습니다.</p>
+</section>
+
+<!-- ============ BIOMETRICS — pinned scene ============ -->
+<section class="pin" id="business">
+ <div class="pin-stage">
+  <div class="split-media" id="pinMedia">
+    <div class="frame f0">
+      <div class="wall"></div>
+      <div class="solo"><img src="https://static.wixstatic.com/media/596fef_8192748508b045ecb23ae594e7d361f2~mv2.png/v1/fill/w_487,h_690,al_c,q_90/cert-face.png" alt="KISA 얼굴인식 성능시험 인증서" loading="lazy"></div>
+      <div class="frame-cap num" data-en="Face recognition · KISA · 2022.04">얼굴인식 · KISA · 2022.04</div>
+    </div>
+    <div class="frame f1">
+      <div class="wall"></div>
+      <div class="solo" style="transform:translate(-50%,-50%) rotate(1deg)"><img src="https://static.wixstatic.com/media/596fef_a4df4a76fae04fa2bab08a3c9899ea28~mv2.png/v1/fill/w_488,h_690,al_c,q_90/cert-vein.png" alt="KISA 지정맥 성능시험 인증서" loading="lazy"></div>
+      <div class="frame-cap num" data-en="Finger vein · KISA · 2022.08">지정맥 · KISA · 2022.08</div>
+    </div>
+    <div class="frame f2">
+      <div class="wall"></div>
+      <div class="docs">
+        <div class="doc"><img src="https://static.wixstatic.com/media/596fef_8192748508b045ecb23ae594e7d361f2~mv2.png/v1/fill/w_487,h_690,al_c,q_90/cert-face.png" alt="" loading="lazy"></div>
+        <div class="doc"><img src="https://static.wixstatic.com/media/596fef_a4df4a76fae04fa2bab08a3c9899ea28~mv2.png/v1/fill/w_488,h_690,al_c,q_90/cert-vein.png" alt="" loading="lazy"></div>
       </div>
-      <div class="trust-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11H5a2 2 0 00-2 2v3a2 2 0 002 2h4M15 11h4a2 2 0 012 2v3a2 2 0 01-2 2h-4M9 11V7a3 3 0 016 0v4"/></svg>
-        <span data-en="<strong>Corporate R&amp;D Center</strong> KOITA Approved"><strong>기업부설연구소</strong> 한국산업기술진흥협회 승인</span>
-      </div>
-      <div class="trust-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7L9 18l-5-5"/></svg>
-        <span data-en="<strong>Gyeonggi-do</strong> Technology Development Program Selected"><strong>경기도</strong> 기술개발사업 선정</span>
-      </div>
-      <div class="trust-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        <span data-en="Pre-Venture · Startup · SME Certified">예비벤처 · 창업기업 · 중소기업</span>
-      </div>
+      <div class="frame-cap" data-en="Both algorithms passed">두 알고리즘 모두 통과</div>
     </div>
   </div>
+  <div class="split-body">
+    <div class="pin-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <span class="tag rv" data-en="Biometric algorithms">생체인증 알고리즘</span>
+    <h2 class="h2 rv">
+      <span data-en="Verified by a public institution.">공인기관이 검증한 알고리즘.</span><br>
+      <span class="g" data-en="Finger vein and face recognition.">지정맥과 얼굴인식.</span>
+    </h2>
+    <p class="lead rv" data-en="Both algorithms passed the biometric system performance test run by the Korea Internet &amp; Security Agency. We license them, or build them into our own modules.">두 알고리즘 모두 한국인터넷진흥원의 바이오인식시스템 성능시험을 통과했습니다. 라이선스로 제공하거나, 자사 모듈에 탑재해 공급합니다.</p>
+    <ul class="list rv">
+      <li><span data-en="Face recognition algorithm — KISA test passed">얼굴인식 알고리즘 — KISA 성능시험 통과</span><span class="d num">2022.04</span></li>
+      <li><span data-en="Finger vein algorithm — KISA test passed">지정맥 알고리즘 — KISA 성능시험 통과</span><span class="d num">2022.08</span></li>
+      <li><span data-en="Finger vein camera module supply contract">지정맥 카메라 모듈 납품계약</span><span class="d num">2022.09</span></li>
+      <li><span data-en="Gyeonggi-do program — biometric ID verification device">경기도 기술개발사업 — 신분증 본인확인 기기</span><span class="d num">2022.06</span></li>
+    </ul>
+    <a href="#recognition" class="more rv"><span data-en="See certificates">인증서 보기</span> →</a>
+  </div>
+ </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="nums">
+  <div class="n rv">
+    <div class="n-v num"><span class="cnt" data-to="300000">300,000</span></div>
+    <div class="n-k" data-en="Camera modules per year.">대/년 카메라 모듈.</div>
+    <div class="n-d" data-en="Supply contract for finger vein camera modules used in coin authentication.">Coin 인증용 지정맥 카메라 모듈 납품계약 규모.</div>
+  </div>
+  <div class="n rv">
+    <div class="n-v num"><span class="cnt" data-to="2">2</span> / 2</div>
+    <div class="n-k" data-en="Algorithms passed.">알고리즘 통과.</div>
+    <div class="n-d" data-en="Both algorithms passed KISA's biometric performance test.">KISA 바이오인식 성능시험, 두 알고리즘 모두 통과.</div>
+  </div>
+</section>
+
+<!-- ============ TILES ============ -->
+<section class="tiles" id="products">
+  <a class="tile" href="https://www.eleparts.co.kr/goods/view?no=12130458" target="_blank" rel="noopener">
+    <div class="tile-bg dunoid-bg"><img data-par src="https://static.wixstatic.com/media/596fef_42db48170b8d43afbd66e87fb47b68a8~mv2.jpg/v1/crop/x_120,y_270,w_620,h_460/fill/w_1240,h_920,al_c,q_92/dunoid.jpg" alt="DUNOID DA-001 보드" loading="lazy"></div>
+    <div class="tile-in">
+      <h3 data-en="DUNOID DA-001.">DUNOID DA-001.</h3>
+      <p data-en="Two Arduino UNO R3 boards in one. KC certified, available through Eleparts and ICbanq.">두 개의 아두이노 우노를 한 보드에. KC 인증을 받았고, 엘레파트·아이씨뱅큐에서 판매 중입니다.</p>
+      <span class="more"><span data-en="Buy on Eleparts">엘레파트에서 보기</span> ↗</span>
+    </div>
+  </a>
+  <a class="tile" href="#contact">
+    <div class="tile-bg logon" aria-hidden="true">
+      <div class="ls">
+        <div class="ls-clock num">09:41</div>
+        <div class="ls-date" data-en="Monday, March 3">3월 3일 월요일</div>
+        <div class="ls-av"><svg viewBox="0 0 24 24" fill="none" stroke="#C9CBD0" stroke-width="1.4"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg></div>
+        <div class="ls-name" data-en="User">사용자</div>
+        <div class="ls-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E6E6E3" stroke-width="1.5"><path d="M8 21v-7.5a4 4 0 018 0V21"/><path d="M12 13.5V21M10 4.2A8 8 0 0120 12"/><path d="M4 12a8 8 0 012.4-5.7"/></svg>
+          <div><b data-en="Finger vein sign-in">지정맥으로 로그인</b><span data-en="Place your finger on the sensor">센서에 손가락을 올려주세요</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tile-in">
+      <h3 data-en="PC Logon.">PC Logon.</h3>
+      <p data-en="Sign in to Windows with finger vein or face. Client, agent and server — all built in-house.">Windows 로그인을 지정맥·얼굴인식으로. 클라이언트부터 에이전트, 서버까지 모두 자체 개발했습니다.</p>
+      <span class="more"><span data-en="Ask about deployment">도입 문의</span> →</span>
+    </div>
+  </a>
+</section>
+
+<!-- ============ APPS ============ -->
+<div class="apps-h" id="apps">
+  <h2 class="h2 rv" data-en="Our own apps.">직접 만든 앱.</h2>
+  <p class="rv" data-en="Beyond security, we design, build and run our own mobile services — now live on Google Play.">보안 기술 외에도, 자체 모바일 서비스를 기획부터 운영까지 직접 합니다. 지금 Google Play에서 만날 수 있습니다.</p>
 </div>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Why us</span>
-      <h2 data-en="Four differentiators<br>that competitors can't replicate">경쟁사가 모방할 수 없는<br>4가지 차별점</h2>
-      <p data-en="Algorithm developers and integration vendors are usually separate. We do both.">알고리즘 개발사와 통합 솔루션사는 보통 별개입니다. 우리는 둘 다 합니다.</p>
+<section class="tiles">
+  <a class="tile app" href="https://play.google.com/store/apps/details?id=com.yeolmate.app" target="_blank" rel="noopener">
+    <div class="app-bg yeol" aria-hidden="true"></div>
+    <div class="phones" aria-hidden="true">
+        <div class="phone"><img src="https://play-lh.googleusercontent.com/RCt4HbizpFGxTEq5tHRjZN8b4-A3eYLvkWdEQz-F_jUht6_XsquBHZH348C5WlmCn2u73GnjRSdbxL4QtiLmyg=w540" alt="" loading="lazy"></div>
+        <div class="phone"><img src="https://play-lh.googleusercontent.com/MeJW1uIwPss3QeK5LdPKK6HVpKYqJULOfsrC2HZSOLVNiHL80lPqutZSJZB1vdUZtRL7G95cffVzX7cu0i1m=w540" alt="" loading="lazy"></div>
+      </div>
+    <div class="tile-in">
+      <div class="app-id"><img src="https://play-lh.googleusercontent.com/R99pQWgwKLWsvpTVPkBOBko7-_mSxapaC6QikPLukUcYfwhXPQ85erVC-MW0JD8Uez_1F-SXHFZBKtwPYhYid1Y=w120" alt="열매 앱 아이콘" loading="lazy"><span data-en="Health · Google Play">건강 · Google Play</span></div>
+      <h3 data-en="Yeolmae.">열매.</h3>
+      <p data-en="A fever diary for parents. Log temperature, fever reducers and symptoms in seconds, then hand the doctor a one-page PDF.">아이 열이 날 때 체온·해열제·증상을 탭 몇 번으로 기록하고, 진료실에선 PDF 한 장으로 보여주는 발열 일지.</p>
+      <span class="more"><span data-en="Get it on Google Play">Google Play에서 보기</span> ↗</span>
     </div>
-    <div class="cards-grid">
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v5c0 5 4 9 9 10 5-1 9-5 9-10V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3 data-en="KISA-Certified Algorithms">KISA 공인 알고리즘</h3>
-        <p data-en="Both finger vein (Aug 2022) and face recognition (Apr 2022) algorithms passed KISA's biometric system performance test with EER below 1%.">한국인터넷진흥원의 바이오인식시스템 성능 시험에서 지정맥(2022.08)·얼굴인식(2022.04) 모두 EER 1% 이하 통과.</p>
+  </a>
+  <a class="tile app" href="https://play.google.com/store/apps/details?id=com.KID_SJLee.CatsBlocks" target="_blank" rel="noopener">
+    <div class="app-bg cats" aria-hidden="true"></div>
+    <div class="phones" aria-hidden="true">
+        <div class="phone"><img src="https://play-lh.googleusercontent.com/NgiCizMpaZoDSlS3tuqtDOgAHp2WJ-LzlNykP0-6QwtEWsyRoCQYYZJU908d_PjZg9yVOwkKC4MIiWr3WbNoOg=w540" alt="" loading="lazy"></div>
+        <div class="phone"><img src="https://play-lh.googleusercontent.com/xlFksG1tuYi99Bgg-_GmusAyj6HyYYakx1mshscCSaKWSL8_FjM3LwV2ALtXs-tu_elZ5F6jUqMK7KY-GwWN=w540" alt="" loading="lazy"></div>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-        </div>
-        <h3 data-en="Algorithm + Module Integrated">알고리즘+모듈 통합</h3>
-        <p data-en="In-house design of AI algorithms and embedded hardware modules. No external licensing — complete control over performance, lead time, and cost.">AI 알고리즘과 Embedded 하드웨어 모듈을 자체 설계. 외부 라이선싱 의존 없이 성능·납기·원가 모두 통제.</p>
+    <div class="tile-in">
+      <div class="app-id"><img src="https://play-lh.googleusercontent.com/j6w6MgGuyNcyk2W_w7Wlyrs0iilupzAmC1-8EVmWptgVeiGKz9eVMmgWFU3RKybvmxgkt41XFJjxzuQ-MKQ85u0=w120" alt="CatsBlocks 아이콘" loading="lazy"><span data-en="Puzzle game · Google Play">퍼즐 게임 · Google Play</span></div>
+      <h3>CatsBlocks.</h3>
+      <p data-en="Which of the seven cats walked across your screen? A block puzzle with 50 stages, played with one hand.">내 폰 액정을 밟고 간 냥이는 누구? 고양이 7마리와 50개 스테이지, 한 손으로 즐기는 블록 퍼즐.</p>
+      <span class="more"><span data-en="Get it on Google Play">Google Play에서 보기</span> ↗</span>
+    </div>
+  </a>
+</section>
+
+<!-- ============ RECOGNITION CARDS ============ -->
+<section id="recognition">
+  <div class="sh"><h2 class="rv" data-en="Certification.">인증.</h2></div>
+  <div class="cards">
+    <div class="card rv">
+      <div class="card-bg wall"></div>
+      <div class="doc1"><img src="https://static.wixstatic.com/media/596fef_8192748508b045ecb23ae594e7d361f2~mv2.png/v1/fill/w_487,h_690,al_c,q_90/cert-face.png" alt="KISA 얼굴인식 인증서" loading="lazy"></div>
+      <div class="card-in">
+        <div class="card-k num">KISA · 2022.04.22</div>
+        <h4 data-en="Face recognition algorithm passed the biometric performance test">얼굴인식 알고리즘 바이오인식 성능시험 통과</h4>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <h3 data-en="Full-Stack PC Software">PC SW 풀스택</h3>
-        <p data-en="Self-developed Credential Provider, Agent, and Server for Windows authentication — an integrated PC Logon system combined with biometric tech.">Windows 인증 시스템에 필요한 Credential Provider·Agent·Server를 모두 자체 개발. 생체인증과 결합된 통합 PC Logon.</p>
+    </div>
+    <div class="card rv">
+      <div class="card-bg wall"></div>
+      <div class="doc1"><img src="https://static.wixstatic.com/media/596fef_a4df4a76fae04fa2bab08a3c9899ea28~mv2.png/v1/fill/w_488,h_690,al_c,q_90/cert-vein.png" alt="KISA 지정맥 인증서" loading="lazy"></div>
+      <div class="card-in">
+        <div class="card-k num">KISA · 2022.08.12</div>
+        <h4 data-en="Finger vein algorithm passed the biometric performance test">지정맥 알고리즘 바이오인식 성능시험 통과</h4>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
-        </div>
-        <h3 data-en="Mobile App Capability">모바일 앱 역량</h3>
-        <p data-en="iOS·Android native apps released. Broad development stack from system-level (Keyboard IME) to content (kids apps, games).">iOS·Android 네이티브 자체 출시 경험. 시스템 레벨(키보드 IME)부터 콘텐츠(키즈·게임)까지 폭넓은 개발 스택.</p>
+    </div>
+    <div class="card rv">
+      <div class="card-bg wall"></div>
+      <div class="kc"><div class="kc-mark">KC</div><div class="kc-no">R-R-kiD-DA001</div></div>
+      <div class="card-in">
+        <div class="card-k">DUNOID DA-001</div>
+        <h4 data-en="KC certified board">KC 인증 완료 제품</h4>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section section-bg-light" id="technology">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Core Technology</span>
-      <h2 data-en="Two core algorithms<br>of physical biometric authentication">물리 생체인증의<br>두 가지 핵심 알고리즘</h2>
-      <p data-en="Internal pattern (finger vein) and external identification (face) — optimal authentication for any environment">인체 내부 패턴(지정맥)과 외부 식별(얼굴) — 환경에 맞는 최적 인증 선택</p>
+<!-- ============ COMPANY ============ -->
+<section id="about">
+  <div class="sh"><h2 class="rv" data-en="About.">회사.</h2></div>
+  <div class="co">
+    <div>
+      <h3 class="h2 rv">
+        <span data-en="Founded in 2022.">2022년 설립.</span><br>
+        <span class="g" data-en="A small team that makes everything itself.">직접 만드는 작은 연구개발 팀.</span>
+      </h3>
+      <p class="lead rv" data-en="Four engineers with master's and doctoral degrees in AI and embedded systems, one business lead, and a CEO who was a university professor. We started from earlier research in fundus-camera AI and laser-fusion non-contact thermometry. Beyond biometrics, we publish our own mobile apps — a keyboard IME, kids apps, games and lifestyle apps.">AI와 임베디드 분야 석·박사 엔지니어 4명, 영업 1명, 대학 교수 출신 대표이사로 구성됩니다. 안저카메라 진단 AI, 레이저 융합 비접촉 온도측정기 연구를 바탕으로 창업했습니다. 생체인증 외에도 키보드 IME, 키즈, 게임, 일상 앱 등 모바일 앱을 직접 출시하고 있습니다.</p>
+    <dl class="facts rv" style="margin-top:36px">
+      <div class="fact"><dt data-en="Company">회사명</dt><dd data-en="Korea Identification Develab Inc.">(주)한국인식기술연구소</dd></div>
+      <div class="fact"><dt data-en="Founded">설립</dt><dd class="num">2022.01.04</dd></div>
+      <div class="fact"><dt data-en="R&amp;D center">연구소</dt><dd data-en="Corporate R&amp;D center (approved 2022.03)">기업부설연구소 (2022.03 승인)</dd></div>
+      <div class="fact"><dt data-en="Status">기업 인증</dt><dd data-en="Pre-venture · Startup · SME">예비벤처 · 창업기업 · 중소기업</dd></div>
+      <div class="fact"><dt data-en="Business">사업 분야</dt><dd data-en="Biometric algorithms · PC Logon · Embedded boards · Mobile apps">생체인증 알고리즘 · PC Logon · 임베디드 보드 · 모바일 앱</dd></div>
+    </dl>
     </div>
-    <div class="tech-detail-grid">
-      <div class="tech-detail">
-        <span class="tech-detail-num">01 / 02</span>
-        <div class="tech-detail-icon">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v6a6 6 0 0012 0V2"/><path d="M6 22h12"/><path d="M12 14v8"/></svg>
-        </div>
-        <h3 data-en="Finger Vein Recognition">지정맥 인식</h3>
-        <p class="tech-detail-en">FINGER VEIN RECOGNITION</p>
-        <p class="tech-detail-desc" data-en="Recognizes the vein pattern inside the finger using near-infrared light. Internal body information is impossible to forge or copy — a security tier above fingerprint or face.">손가락 내부의 정맥 패턴을 근적외선으로 인식합니다. 인체 내부 정보는 위조·복제가 불가능하여, 지문·얼굴 대비 보안 등급이 한 단계 위입니다.</p>
-        <div class="tech-metrics">
-          <div>
-            <div class="tech-metric-val">&lt; 1%</div>
-            <div class="tech-metric-lbl" data-en="EER (KISA Certified)">EER (KISA 인증)</div>
-          </div>
-          <div>
-            <div class="tech-metric-val">2022.08</div>
-            <div class="tech-metric-lbl" data-en="Certified">인증 통과</div>
-          </div>
-        </div>
-        <ul class="tech-features">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Internal body data — uncopyable, unforgeable">인체 내부 정보 — 위조·복제 불가</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Robust against surface damage and contaminants">피부 표면 손상·먼지에 강인</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Ideal for finance, healthcare, high-security environments">금융·의료·고보안 환경 적합</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Coin authentication camera modules in production (300K/yr)">Coin 인증용 카메라 모듈 양산 (연 30만대)</span></li>
-        </ul>
-      </div>
-      <div class="tech-detail">
-        <span class="tech-detail-num">02 / 02</span>
-        <div class="tech-detail-icon">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4 4-6 8-6s8 2 8 6"/></svg>
-        </div>
-        <h3 data-en="Face Recognition">얼굴 인식</h3>
-        <p class="tech-detail-en">FACE RECOGNITION</p>
-        <p class="tech-detail-desc" data-en="Contactless, high-speed face recognition that maintains accuracy under varying lighting, angles, and expressions — optimized for large-scale access control environments.">비접촉·고속 인증이 가능한 얼굴 인식 기술. 다양한 조명·각도·표정 환경에서 정확한 인식률을 유지하며, 대규모 출입 환경에 최적화됐습니다.</p>
-        <div class="tech-metrics">
-          <div>
-            <div class="tech-metric-val">&lt; 1%</div>
-            <div class="tech-metric-lbl" data-en="EER (KISA Certified)">EER (KISA 인증)</div>
-          </div>
-          <div>
-            <div class="tech-metric-val">2022.04</div>
-            <div class="tech-metric-lbl" data-en="Certified">인증 통과</div>
-          </div>
-        </div>
-        <ul class="tech-features">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Contactless and high-speed — hygienic and convenient">비접촉·고속 인증 — 위생적·편의적</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Robust to lighting and angle variation">조명·각도 변화에 강인한 알고리즘</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Ideal for access control and time-tracking">출입통제·시간관리 시스템에 최적</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Selected for Gyeonggi-do tech development project">경기도 기술개발사업 선정</span></li>
-        </ul>
-      </div>
+    <div class="co-img rv">
+      <img data-par src="https://images.unsplash.com/photo-1581090466144-8ed89ea98b25?auto=format&fit=crop&w=1400&q=78" alt="" loading="lazy">
     </div>
   </div>
 </section>
 
-<section class="section" id="solutions">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Solutions</span>
-      <h2 data-en="It doesn't stop at the algorithm">알고리즘에서 끝나지 않습니다</h2>
-      <p data-en="Authentication tech · PC full-stack · Mobile apps — three integrated R&amp;D domains">인증 기술 · PC 풀스택 · 모바일 앱 — 세 가지 영역을 통합한 R&amp;D 역량</p>
+<!-- ============ HISTORY ============ -->
+<section id="history">
+  <div class="sh"><h2 class="rv" data-en="History.">연혁.</h2></div>
+  <div class="hist">
+    <div class="yr rv">
+      <div class="yr-y num">2022</div>
+      <ul class="yr-l">
+        <li><span class="m num">09.01</span><span data-en="Finger vein camera module supply contract for coin authentication (300,000 units/yr)">Coin 인증용 지정맥 카메라 모듈 납품계약 (연 30만대)</span></li>
+        <li><span class="m num">08.14</span><span data-en="DUNOID DA-001 completed · distribution with Eleparts and ICbanq">DUNOID DA-001 개발 완료 · 엘레파트, 아이씨뱅큐 대리점 계약</span></li>
+        <li class="key"><span class="m num">08.12</span><span data-en="KISA performance test passed — finger vein algorithm">KISA 성능시험 통과 — 지정맥 알고리즘</span></li>
+        <li><span class="m num">06.28</span><span data-en="Selected for Gyeonggi-do technology development program">경기도 기술개발사업 선정</span></li>
+        <li><span class="m num">05.09</span><span data-en="Finger vein authentication device development contract (Korecen)">Coin 인증용 지정맥 인증기기 개발계약 ((주)Korecen)</span></li>
+        <li class="key"><span class="m num">04.22</span><span data-en="KISA performance test passed — face recognition algorithm">KISA 성능시험 통과 — 얼굴인식 알고리즘</span></li>
+        <li><span class="m num">03.21</span><span data-en="Corporate R&amp;D center approved">기업부설연구소 승인</span></li>
+        <li><span class="m num">01.24</span><span data-en="Startup company certified">창업기업 확인</span></li>
+        <li class="key"><span class="m num">01.04</span><span data-en="Company founded · SME certified">법인 설립 · 중소기업 확인</span></li>
+      </ul>
     </div>
-    <div class="solutions-grid">
-      <div class="solution-card">
-        <div class="solution-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V7a5 5 0 0110 0v4"/><rect x="5" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/></svg>
-        </div>
-        <h3 data-en="Biometric Solutions">생체인증 솔루션</h3>
-        <p data-en="KISA-certified finger vein / face recognition algorithms with our own hardware modules. From algorithm licensing to camera module mass production.">KISA 인증 지정맥·얼굴인식 알고리즘과 자체 설계 하드웨어 모듈. 알고리즘 라이선싱부터 카메라 모듈 양산까지 제공합니다.</p>
-        <div class="tag-row">
-          <span class="tag primary" data-en="KISA Certified">KISA 인증</span>
-          <span class="tag" data-en="Algorithm">알고리즘</span>
-          <span class="tag" data-en="Camera Module">카메라 모듈</span>
-          <span class="tag" data-en="CPU Module">CPU 모듈</span>
-        </div>
-      </div>
-      <div class="solution-card">
-        <div class="solution-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <h3 data-en="PC Logon Integrated Solution">PC Logon 통합 솔루션</h3>
-        <p data-en="Full-stack Windows authentication system, self-developed — Credential Provider, Client Agent, and Auth Server combined into an All-in-One PC Logon. Strengthened PC security with biometric integration.">Windows 인증 시스템 풀스택을 자체 개발 — Credential Provider, Client Agent, 인증 Server를 통합한 All-in-One PC Logon. 생체인증과 결합한 강화된 PC 보안.</p>
-        <div class="tag-row">
-          <span class="tag primary">All-in-One</span>
-          <span class="tag">Credential Provider</span>
-          <span class="tag">Agent</span>
-          <span class="tag">Server</span>
-        </div>
-      </div>
-      <div class="solution-card">
-        <div class="solution-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
-        </div>
-        <h3 data-en="Mobile App Development">모바일 앱 개발</h3>
-        <p data-en="Multiple iOS·Android native apps published in-house. Real-world expertise from system-level (Keyboard IME) to content (kids apps, games).">iOS·Android 네이티브 자체 서비스 앱 다수 출시. 시스템 레벨(키보드 IME)부터 콘텐츠(키즈·게임)까지 폭넓은 분야의 실전 개발 역량을 보유.</p>
-        <div class="tag-row">
-          <span class="tag" data-en="Kids App">키즈앱</span>
-          <span class="tag" data-en="Games">게임</span>
-          <span class="tag primary">Keyboard IME</span>
-          <span class="tag" data-en="Lifestyle">라이프스타일</span>
-        </div>
-      </div>
+    <div class="yr rv">
+      <div class="yr-y num">2021</div>
+      <ul class="yr-l">
+        <li><span class="m num">12.29</span><span data-en="Pre-venture certified">예비벤처 인증</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="section section-bg-light" id="industries">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Industries</span>
-      <h2 data-en="Applicable Industries">적용 가능한 산업 영역</h2>
-      <p data-en="Wherever biometric authentication is needed — algorithms, modules, and SW integrated to fit the environment">생체인증이 필요한 곳이라면 어디든 — 환경에 맞춰 알고리즘·모듈·SW를 통합 제공</p>
-    </div>
-    <div class="industries-grid">
-      <div class="industry-card">
-        <div class="industry-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        </div>
-        <h4 data-en="Finance">금융</h4>
-        <p data-en="Bank/securities identity verification, ATM authentication, vault access control — finger vein's unforgeable nature is the strength">은행·증권 본인확인, ATM 인증, 금고 출입통제 — 위조 불가 지정맥이 강점</p>
-      </div>
-      <div class="industry-card">
-        <div class="industry-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        </div>
-        <h4 data-en="Healthcare">의료·헬스케어</h4>
-        <p data-en="Patient identification, prescription verification, medical record access — hygienic contactless authentication">환자 식별, 의약품 처방 인증, 의료기록 접근통제 — 위생적 비접촉</p>
-      </div>
-      <div class="industry-card">
-        <div class="industry-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
-        </div>
-        <h4 data-en="Public·Government">공공·정부</h4>
-        <p data-en="National ID verification, immigration/passport, administrative system login — KISA-certified algorithms">주민등록 본인확인, 출입국·여권, 행정 시스템 — KISA 공인 알고리즘</p>
-      </div>
-      <div class="industry-card">
-        <div class="industry-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-        </div>
-        <h4 data-en="Manufacturing">제조·산업현장</h4>
-        <p data-en="Workplace access control, process authentication, safety management — works even with gloves and dust">작업장 출입통제, 공정 인증, 안전관리 시스템 — 장갑·먼지 환경에서도</p>
-      </div>
-      <div class="industry-card">
-        <div class="industry-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-        </div>
-        <h4 data-en="Telecom·Platform">통신·플랫폼</h4>
-        <p data-en="Login 2FA, payment authentication, subscriber verification — mobile SDK">로그인 이중인증, 결제 본인확인, 통신 가입자 인증 — 모바일 SDK</p>
-      </div>
-      <div class="industry-card">
-        <div class="industry-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-        </div>
-        <h4 data-en="Education·Research">교육·연구기관</h4>
-        <p data-en="School/lab access control, exam taker verification, academic records access">학교·연구실 출입통제, 시험 응시자 본인확인, 학사정보 접근통제</p>
-      </div>
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="contact-bg" aria-hidden="true"><img data-par src="https://images.unsplash.com/photo-1697526222982-55bd43e55756?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy"></div>
+  <div>
+    <h2 class="h2 rv">
+      <span data-en="Get in touch.">문의하기.</span><br>
+      <span class="g" data-en="Algorithm licensing, modules, PC Logon.">알고리즘 라이선스, 모듈, PC Logon.</span>
+    </h2>
+    <div class="btns rv">
+      <a class="btn btn-b" href="mailto:kid@kidtl.com">kid@kidtl.com</a>
+      <a class="btn btn-d num" href="tel:031-8054-7415">031-8054-7415</a>
     </div>
   </div>
+  <dl class="facts rv">
+    <div class="fact"><dt>E-mail</dt><dd><a href="mailto:kid@kidtl.com">kid@kidtl.com</a></dd></div>
+    <div class="fact"><dt>Tel</dt><dd class="num"><a href="tel:031-8054-7415">031-8054-7415</a></dd></div>
+    <div class="fact"><dt>Fax</dt><dd class="num">070-8691-3853</dd></div>
+    <div class="fact"><dt data-en="Address">주소</dt><dd data-en="#1322, 13F, Dongtan SH Square 1, 635 Dongtan-daero, Dongtan-gu, Hwaseong-si, Gyeonggi-do, Korea">경기 화성시 동탄구 동탄대로 635<br>동탄SH스퀘어1 13층 1322호</dd></div>
+  </dl>
 </section>
 
-<section class="section section-bg-dark">
-  <div class="container">
-    <div class="section-head dark">
-      <span class="eyebrow dark">R&amp;D Capabilities</span>
-      <h2 data-en="Four R&amp;D stacks">4개 스택의 R&amp;D 역량</h2>
-      <p data-en="From algorithm to application software — one company handles every layer">알고리즘부터 응용 소프트웨어까지 — 하나의 회사가 모든 레이어를 다룹니다</p>
-    </div>
-    <div class="cap-grid">
-      <div class="cap-card">
-        <div class="cap-num">01 — AI / ALGORITHM</div>
-        <h4 data-en="AI Algorithms">AI 알고리즘</h4>
-        <p data-en="In-house AI-based biometric pattern recognition. Track record in medical AI (fundus diagnostics) and security (finger vein/face algorithms).">인공지능 기반 생체 패턴 인식 알고리즘 자체 개발. 안저카메라 AI 진단, 지정맥·얼굴 알고리즘 등 의료·보안 분야 성과 보유.</p>
-        <div class="cap-tags">
-          <span class="cap-tag">Computer Vision</span>
-          <span class="cap-tag">Pattern Recognition</span>
-          <span class="cap-tag">Deep Learning</span>
-        </div>
-      </div>
-      <div class="cap-card">
-        <div class="cap-num">02 — EMBEDDED</div>
-        <h4 data-en="Embedded Systems">임베디드 시스템</h4>
-        <p data-en="Self-designed camera modules, CPU modules, authentication devices. Dual Arduino CPU Module + 300K/yr camera module supply experience.">카메라 모듈, CPU 모듈, 인증기기 등 하드웨어 자체 설계·양산. Dual Arduino CPU Module 개발 + 연 30만대 규모 납품.</p>
-        <div class="cap-tags">
-          <span class="cap-tag">Camera Module</span>
-          <span class="cap-tag">CPU Module</span>
-          <span class="cap-tag">IR Sensor</span>
-        </div>
-      </div>
-      <div class="cap-card">
-        <div class="cap-num">03 — PC SOFTWARE</div>
-        <h4 data-en="Full-Stack PC Software">PC 소프트웨어 풀스택</h4>
-        <p data-en="Every layer of Windows authentication, in-house. From Credential Provider interface to Agent and Server backend as an integrated solution.">Windows 인증 환경의 모든 레이어 자체 개발. Credential Provider 인터페이스부터 Agent·Server 백엔드까지 통합 솔루션.</p>
-        <div class="cap-tags">
-          <span class="cap-tag">Windows CP</span>
-          <span class="cap-tag">Agent</span>
-          <span class="cap-tag">Server</span>
-        </div>
-      </div>
-      <div class="cap-card">
-        <div class="cap-num">04 — MOBILE</div>
-        <h4 data-en="Mobile App Development">모바일 앱 개발</h4>
-        <p data-en="Multiple iOS·Android native apps published in-house — kids apps, games, Keyboard IME, lifestyle. System-level to content depth.">iOS·Android 네이티브 자체 서비스 앱 다수 출시 — 키즈·게임·키보드 IME·라이프스타일까지 시스템 레벨부터 콘텐츠까지.</p>
-        <div class="cap-tags">
-          <span class="cap-tag">iOS</span>
-          <span class="cap-tag">Android</span>
-          <span class="cap-tag">IME</span>
-          <span class="cap-tag">Games</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+</div>
+</main>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">How we work</span>
-      <h2 data-en="From algorithm to operation<br>in a single workflow">알고리즘에서 운영까지<br>한 호흡으로</h2>
-      <p data-en="A unified R&amp;D pipeline owning every stage — research, production, operation">리서치 단계부터 양산·운영까지, 단계별 책임지는 통합 R&amp;D 파이프라인</p>
-    </div>
-    <div class="process-steps">
-      <div class="process-step">
-        <div class="process-step-num">01</div>
-        <h4 data-en="Requirements">요구사항 분석</h4>
-        <p data-en="Define algorithm, module, and SW specs based on environment, security tier, and expected usage">적용 환경·보안 등급·예상 사용량에 맞춰 알고리즘·모듈·SW 사양 정의</p>
-      </div>
-      <div class="process-step">
-        <div class="process-step-num">02</div>
-        <h4 data-en="Algorithm Tuning">알고리즘 튜닝</h4>
-        <p data-en="Optimize KISA-certified algorithms for environment-specific accuracy and speed requirements">KISA 인증 알고리즘을 환경별 정확도·속도 요구에 맞게 최적화</p>
-      </div>
-      <div class="process-step">
-        <div class="process-step-num">03</div>
-        <h4 data-en="Module·SW Integration">모듈·SW 통합</h4>
-        <p data-en="Build the integration layer needed — hardware modules, PC Logon, mobile SDK, etc.">하드웨어 모듈, PC Logon, 모바일 SDK 등 필요한 통합 레이어 구축</p>
-      </div>
-      <div class="process-step">
-        <div class="process-step-num">04</div>
-        <h4 data-en="Delivery·Support">납품·기술지원</h4>
-        <p data-en="On-site validation, mass production delivery, ongoing technical support for stable operation">현장 적용 검증, 양산 납품, 지속적 기술 지원으로 안정 운영 보장</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-bg-light" id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-text">
-        <span class="eyebrow">About us</span>
-        <h2 data-en="Innovation prepared<br>for the future">미래를 대비한<br>혁신의 시작</h2>
-        <p data-en="Korea Identification Develab Inc. is an R&amp;D-focused startup <strong>founded on January 4, 2022</strong>.">(주)한국인식기술연구소는 <strong>2022년 1월 4일 창업</strong>한 R&amp;D 전문 스타트업입니다.</p>
-        <p data-en="Our elite team includes <strong>4 Ph.D./Master's-level engineers</strong> specializing in AI and Embedded Systems, 1 business expert, and a CEO with a professorship background.">AI 알고리즘과 Embedded System 분야 <strong>석·박사급 엔지니어 4명</strong>, 영업 전문가 1명, 대학 교수 출신의 대표이사로 구성된 엘리트 팀이 운영합니다.</p>
-        <p data-en="Built on prior R&amp;D achievements like AI algorithms for fundus camera diagnostics and laser-fusion non-contact thermometers, we are developing an AI Algorithm Platform applicable to all physical authentication methods.">이전의 선행기술연구소에서 안저카메라 진단용 AI 알고리즘, 레이져 융합 비접촉 온도측정기 등 혁신적인 성과를 이뤄낸 기반 기술을 바탕으로, 모든 물리 인증 수단에 적용 가능한 AI 알고리즘 Platform을 개발하고 있습니다.</p>
-        <p data-en="Beyond that — <strong>full-stack Windows PC authentication systems</strong> and a lineup of self-published mobile apps. We have integrated R&amp;D capability from algorithm to application software and system integration.">나아가 <strong>Windows PC 인증 시스템 풀스택</strong>과 모바일 자체 서비스 앱 라인업까지 — 알고리즘부터 응용 소프트웨어, 시스템 통합까지 통합 R&amp;D 역량을 갖추고 있습니다.</p>
-      </div>
-      <div class="about-stats">
-        <div class="stat-card"><div class="stat-num">2022</div><div class="stat-label" data-en="Founded">법인 설립</div></div>
-        <div class="stat-card"><div class="stat-num" data-en="6">6명</div><div class="stat-label" data-en="Elite team">엘리트 팀</div></div>
-        <div class="stat-card"><div class="stat-num" data-en="2">2건</div><div class="stat-label" data-en="KISA Certs">KISA 인증</div></div>
-        <div class="stat-card"><div class="stat-num">&lt;1%</div><div class="stat-label" data-en="EER">EER 성능</div></div>
-      </div>
-    </div>
-    <div class="mission-vision">
-      <div class="mv-card">
-        <h3>Mission</h3>
-        <ul>
-          <li data-en="Challenging the world from Korea">국내를 비롯해 세계를 향한 도전</li>
-          <li data-en="Leader in physical biometric authentication">물리 생체 인증 분야의 선두 주자</li>
-          <li data-en="Endless pursuit of EER 0%">EER 0%를 향한 끊임없는 도전</li>
-        </ul>
-      </div>
-      <div class="mv-card">
-        <h3>Vision</h3>
-        <ul>
-          <li data-en="A company built not by one but by all of us">나 혼자가 아닌 우리가 만들어가는 회사</li>
-          <li data-en="United through mutual respect and trust">서로 존중하고 신뢰를 바탕으로 결속</li>
-          <li data-en="Pride in world-class tech, world-first achievements">세계 최고 기술력 · 세계 최초 개발에 대한 자부심</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="certification">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Certification</span>
-      <h2 data-en="Verified trust">검증된 신뢰</h2>
-      <p data-en="Official certification by Korea Internet Security Agency (KISA) biometric system performance test">한국인터넷진흥원(KISA) 바이오인식시스템 성능 시험 공식 인증</p>
-    </div>
-    <div class="cert-grid">
-      <div class="cert-card">
-        <div class="cert-card-img-wrap">
-          <img src="https://static.wixstatic.com/media/596fef_8192748508b045ecb23ae594e7d361f2~mv2.png/v1/fill/w_487,h_690,al_c,q_85/kisa%EC%9D%B8%EC%A6%9D%EC%84%9C(%EC%96%BC%EA%B5%B4).png" alt="KISA Face Recognition Certificate">
-        </div>
-        <div class="cert-card-body">
-          <h4 data-en="KISA Face Recognition Algorithm">KISA 얼굴인식 알고리즘</h4>
-          <p data-en="Performance Certification · 2022.04.22">성능 인증 · 2022.04.22</p>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-card-img-wrap">
-          <img src="https://static.wixstatic.com/media/596fef_a4df4a76fae04fa2bab08a3c9899ea28~mv2.png/v1/fill/w_488,h_690,al_c,q_85/596fef_a4df4a76fae04fa2bab08a3c9899ea28~mv2.png" alt="KISA Finger Vein Certificate">
-        </div>
-        <div class="cert-card-body">
-          <h4 data-en="KISA Finger Vein Algorithm">KISA 지정맥인식 알고리즘</h4>
-          <p data-en="Performance Certification · 2022.08.12">성능 인증 · 2022.08.12</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-bg-light" id="products">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Products</span>
-      <h2 data-en="Trusted solutions built<br>on verified technology">검증된 기술이 만든<br>신뢰의 솔루션</h2>
-    </div>
-    <div class="product-card">
-      <div class="product-content">
-        <span class="product-tag">FEATURED</span>
-        <h3>Dunoid</h3>
-        <p data-en="The authentication module that distills Korea Identification Develab's biometric tech. Verified algorithms and stable hardware design make it adaptable to diverse environments.">한국인식기술연구소의 생체인증 기술을 집약한 인증 모듈. 검증된 알고리즘과 안정적인 하드웨어 설계로 다양한 환경에 적용 가능합니다.</p>
-        <div class="product-buttons">
-          <a href="https://www.eleparts.co.kr/goods/view?no=12130458" target="_blank" rel="noopener" class="btn-cta btn-cyan" data-en="Buy on Eleparts">엘레파트 구매</a>
-          <a href="https://www.icbanq.com/P013477503" target="_blank" rel="noopener" class="btn-ghost" data-en="Buy on ICbanq">아이씨뱅큐 구매</a>
-        </div>
-      </div>
-      <div class="product-img-wrap">
-        <img src="https://static.wixstatic.com/media/596fef_c2947a0c4b7348e6b2fb212f1d4f6fe0~mv2.jpg/v1/fill/w_978,h_355,al_c,q_80/596fef_c2947a0c4b7348e6b2fb212f1d4f6fe0~mv2.jpg" alt="Dunoid">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="history">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">History</span>
-      <h2 data-en="The path we've walked">함께 걸어온 길</h2>
-      <p data-en="Achievements made in just 12 months — the first year">창업 첫 해, 12개월 만에 만들어낸 성과들</p>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-date">2022.09.01</div>
-        <div class="tl-text" data-en="Coin authentication finger vein Camera Module supply contract (300K units/yr)">Coin 인증용 지정맥 Camera Module 납품계약 (연 30만대 규모)</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2022.08.14</div>
-        <div class="tl-text" data-en="Dual Arduino CPU Module developed · distributor contract (Eleparts, ICbanq)">Dual Arduino CPU Module 개발완료 · 대리점계약 (엘레파트, 아이씨뱅큐)</div>
-      </div>
-      <div class="tl-item highlight">
-        <div class="tl-date">2022.08.12</div>
-        <div class="tl-text" data-en="KISA Finger Vein Algorithm Performance Certification passed">KISA 지정맥인식 알고리즘 성능인증 통과</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2022.06.28</div>
-        <div class="tl-text" data-en="Selected for Gyeonggi-do Technology Development Project (physical biometric ID verification device)">경기도 기술개발사업 선정 (물리생체정보 신분증 본인확인 기기)</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2022.05.09</div>
-        <div class="tl-text" data-en="Coin authentication finger vein device development contract (Korecen Co., Ltd.)">Coin 인증용 지정맥 인증기기 개발계약 (주식회사 Korecen)</div>
-      </div>
-      <div class="tl-item highlight">
-        <div class="tl-date">2022.04.22</div>
-        <div class="tl-text" data-en="KISA Face Recognition Algorithm Performance Certification passed">KISA 얼굴인식 알고리즘 성능인증 통과</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2022.03.21</div>
-        <div class="tl-text" data-en="KOITA Corporate R&amp;D Center approved">한국산업기술진흥협회 기업부설연구소 승인</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2022.01.24</div>
-        <div class="tl-text" data-en="Startup Company certified">창업기업 확인</div>
-      </div>
-      <div class="tl-item highlight">
-        <div class="tl-date">2022.01.04</div>
-        <div class="tl-text" data-en="Company founded · SME certified">법인 설립 · 중소기업 확인</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">2021.12.29</div>
-        <div class="tl-text" data-en="Pre-Venture certified">예비벤처 인증</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-section" id="contact">
-  <div class="container cta-inner">
-    <h2 data-en="Need a biometric solution<br>tailored to your business?">귀사에 맞는 생체인증 솔루션이<br>필요하신가요?</h2>
-    <p data-en="Algorithm licensing, module supply, PC Logon integration — we propose the optimal solution for your environment.">알고리즘 라이선스, 인증 모듈 공급, PC Logon 시스템 통합 — 적용 환경에 맞춰 최적 솔루션을 제안해드립니다.</p>
-    <div class="cta-buttons">
-      <a href="mailto:kid@kidtl.com" class="btn-cta btn-cyan">
-        <span data-en="Inquire by email">이메일로 사업 문의</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-      <a href="tel:031-8054-7415" class="btn-ghost">031-8054-7415</a>
-    </div>
-    <div class="contact-info">
-      <div class="contact-item">
-        <div class="contact-label">E-mail</div>
-        <div class="contact-value"><a href="mailto:kid@kidtl.com">kid@kidtl.com</a></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-label">TEL</div>
-        <div class="contact-value">031-8054-7415</div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-label">FAX</div>
-        <div class="contact-value">070-8691-3853</div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-label" data-en="Headquarters">본사</div>
-        <div class="contact-value" data-en="Dongtan-gu, Hwaseong-si">경기 화성시 동탄구</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand footer-col">
-        <div class="footer-logo">
-          <img src="https://static.wixstatic.com/media/596fef_a7f4d4410d4c49ce86cae52ffb7621cd~mv2.png" alt="한국인식기술연구소" style="height:32px; filter: brightness(0) invert(1);">
-        </div>
-        <p class="footer-tagline" data-en="KISA-certified finger vein/face algorithms, PC Logon integrated solutions, and mobile apps — in-house R&amp;D biometric authentication specialist.">KISA 인증 지정맥·얼굴인식 알고리즘부터 PC Logon 통합 솔루션, 모바일 앱까지 — 자체 R&amp;D 역량의 생체인증 전문기업</p>
-      </div>
-      <div class="footer-col">
-        <h4 data-en="Headquarters">본사</h4>
-        <p data-en="#1322, 13F, Dongtan SH Square 1, 635 Dongtan-daero, Dongtan-gu, Hwaseong-si, Gyeonggi-do, Korea">경기 화성시 동탄구 동탄대로 635<br>동탄SH스퀘어1 13층 1322호</p>
-      </div>
-      <div class="footer-col">
-        <h4 data-en="Contact">연락처</h4>
-        <p>TEL 031-8054-7415</p>
-        <p>FAX 070-8691-3853</p>
-        <a href="mailto:kid@kidtl.com">kid@kidtl.com</a>
-      </div>
-      <div class="footer-col">
-        <h4 data-en="Sitemap">사이트맵</h4>
-        <a href="#about" data-en="About">회사소개</a>
-        <a href="#technology" data-en="Technology">핵심기술</a>
-        <a href="#solutions" data-en="Solutions">솔루션</a>
-        <a href="#industries" data-en="Industries">산업적용</a>
-        <a href="#products" data-en="Products">제품</a>
-        <a href="#history" data-en="History">연혁</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2022-2026 Korea Identification Develab Inc. All rights reserved.</div>
-      <div data-en="Korea Identification Develab Inc.">(주)한국인식기술연구소</div>
-    </div>
+<footer class="ftr">
+  <div class="ftr-big">Korea Identification Develab.</div>
+  <div class="ftr-row">
+    <nav>
+      <a href="#business" data-en="Biometrics">생체인증</a>
+      <a href="#products" data-en="Products">제품</a>
+      <a href="#recognition" data-en="Certification">인증</a>
+      <a href="#about" data-en="About">회사</a>
+      <a href="#history" data-en="History">연혁</a>
+      <a href="#contact" data-en="Contact">문의</a>
+    </nav>
+    <span>© 2022–2026 <span data-en="Korea Identification Develab Inc.">(주)한국인식기술연구소</span></span>
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script>
-  // Save original Korean text on first load
-  const originalKo = new Map();
-  document.querySelectorAll('[data-en]').forEach(el => {
-    originalKo.set(el, el.innerHTML);
-  });
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function setLang(lang) {
+  /* ---- i18n ---- */
+  var orig = new Map();
+  document.querySelectorAll('[data-en]').forEach(function(el){ orig.set(el, el.innerHTML); });
+  window.setLang = function(lang){
     document.documentElement.lang = lang;
-    document.querySelectorAll('[data-en]').forEach(el => {
-      if (lang === 'en') {
-        el.innerHTML = el.dataset.en;
-      } else {
-        el.innerHTML = originalKo.get(el);
-      }
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      el.innerHTML = lang === 'en' ? el.dataset.en : orig.get(el);
     });
-    document.getElementById('lang-ko').classList.toggle('active', lang === 'ko');
-    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
-    try { localStorage.setItem('kidtl-lang', lang); } catch (e) {}
+    document.getElementById('lang-ko').classList.toggle('on', lang === 'ko');
+    document.getElementById('lang-en').classList.toggle('on', lang === 'en');
+    try { localStorage.setItem('kidtl-lang', lang); } catch(e){}
+    splitStatement();
+  };
+
+  /* ---- header ---- */
+  var hdr = document.getElementById('hdr');
+  var flt = document.querySelector('.float'), contact = document.getElementById('contact');
+  function onScroll(){
+    hdr.classList.toggle('solid', window.scrollY > 40);
+    /* the floating button steps aside once the contact block is on screen */
+    flt.classList.toggle('hide', contact.getBoundingClientRect().top < window.innerHeight - 40);
+    fillWords();
   }
 
-  // Restore preference
-  try {
-    const saved = localStorage.getItem('kidtl-lang');
-    if (saved === 'en') setLang('en');
-  } catch (e) {}
+  /* ---- mobile nav ---- */
+  var burger = document.getElementById('burger'), mnav = document.getElementById('mnav');
+  function close(){ document.body.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  burger.addEventListener('click', function(){
+    var o = document.body.classList.toggle('open'); burger.setAttribute('aria-expanded', o ? 'true' : 'false');
+  });
+  mnav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  window.addEventListener('resize', function(){ if (innerWidth >= 960) close(); });
 
-  // Reveal on scroll
+  /* ---- statement: word-by-word fill on scroll ---- */
+  var stmt = document.getElementById('stmt'), words = [];
+  function splitStatement(){
+    if (reduce) return;
+    var p = stmt.querySelector('p');
+    var text = p.textContent.trim();
+    p.innerHTML = text.split(/\s+/).map(function(w){ return '<span class="w">' + w + '</span>'; }).join(' ');
+    words = Array.prototype.slice.call(p.querySelectorAll('.w'));
+    stmt.classList.add('ready');
+    fillWords();
+  }
+  function fillWords(){
+    if (!words.length) return;
+    var r = stmt.querySelector('p').getBoundingClientRect(), vh = window.innerHeight;
+    /* starts when the text enters at 90% of the viewport, finishes when it reaches 40% */
+    var prog = (vh * 0.9 - r.top) / (vh * 0.5);
+    prog = Math.max(0, Math.min(1, prog));
+    var n = Math.round(prog * words.length);
+    for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
+  }
+
+  /* ---- count-up (final values are already in the HTML) ---- */
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function run(el){
+    var to = parseInt(el.dataset.to, 10); if (isNaN(to) || reduce) return;
+    var start = null, dur = 1600;
+    function tick(t){
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(Math.round(to * e));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    document.querySelectorAll('.feature-card, .tech-detail, .solution-card, .industry-card, .cap-card, .process-step, .mv-card, .cert-card, .tl-item').forEach(el => {
-      el.classList.add('reveal');
-      observer.observe(el);
-    });
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+    }, { threshold: .6 });
+    document.querySelectorAll('.cnt').forEach(function(el){ io.observe(el); });
   }
-</script>
 
+  /* ---- smooth scroll (Lenis) ---- */
+  var lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ lerp: .09, anchors: { offset: -72 } });
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    burger.addEventListener('click', function(){
+      document.body.classList.contains('open') ? lenis.stop() : lenis.start();
+    });
+    mnav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ lenis.start(); }); });
+  }
+
+  /* ---- scroll scenes: hero curtain, pinned biometrics, parallax ---- */
+  var hero = document.querySelector('.hero'), heroIn = document.querySelector('.hero-in'),
+      heroMedia = document.getElementById('heroMedia'), heroDim = document.getElementById('heroDim');
+  var pin = document.getElementById('business'),
+      frames = pin.querySelectorAll('.frame'), items = pin.querySelectorAll('.list li'),
+      bars = pin.querySelectorAll('.pin-prog b');
+  var pars = document.querySelectorAll('[data-par]');
+  var desk = window.matchMedia('(min-width:960px)');
+  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  /* item index → frame: face(0) → f0, vein(1) → f1, camera/gyeonggi → f2 */
+  var itemFrame = [0, 1, 2, 2];
+
+  function scenes(){
+    var vh = window.innerHeight;
+    if (reduce) return;
+    /* hero: content lifts and fades, photo zooms, dims as the next layer slides over */
+    var hp = clamp(window.scrollY / (hero.offsetHeight || vh));
+    heroMedia.style.transform = 'scale(' + (1 + .08 * hp) + ')';
+    heroIn.style.transform = 'translate3d(0,' + (-60 * hp) + 'px,0)';
+    heroIn.style.opacity = Math.max(0, 1 - 1.2 * hp);
+    heroDim.style.opacity = .6 * hp;
+
+    /* pinned scene (desktop only) */
+    if (desk.matches) {
+      var r = pin.getBoundingClientRect();
+      var pp = clamp(-r.top / (pin.offsetHeight - vh)), seg = pp * 3;
+      for (var i = 0; i < frames.length; i++) {
+        /* each frame owns one third; crossfade over the last 25% of its segment */
+        var d = seg - i, o;
+        if (i === 0) o = 1 - clamp((d - .75) / .25);
+        else o = clamp((d + .25) / .25) * (i === frames.length - 1 ? 1 : 1 - clamp((d - .75) / .25));
+        frames[i].style.opacity = o;
+        frames[i].style.transform = 'scale(' + (1.04 - .04 * clamp(d + .25)) + ')';
+      }
+      var cur = Math.min(2, Math.floor(seg));
+      for (var j = 0; j < items.length; j++) items[j].classList.toggle('on', itemFrame[j] === cur);
+      for (var k = 0; k < bars.length; k++) bars[k].style.transform = 'scaleX(' + clamp(seg - k) + ')';
+    } else {
+      for (var m = 0; m < frames.length; m++) { frames[m].style.opacity = ''; frames[m].style.transform = ''; }
+      for (var n = 0; n < items.length; n++) items[n].classList.add('on');
+    }
+
+    /* parallax: images drift slower than the page */
+    for (var q = 0; q < pars.length; q++) {
+      var b = pars[q].parentNode.getBoundingClientRect();
+      if (b.bottom < -100 || b.top > vh + 100) continue;
+      var c = (b.top + b.height / 2 - vh / 2) / (vh / 2 + b.height / 2); // -1..1
+      pars[q].style.transform = 'translate3d(0,' + (c * 7) + '%,0) scale(1.14)';
+    }
+  }
+
+  var ticking = false;
+  function frame(){ ticking = false; onScroll(); scenes(); }
+  function req(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  if (lenis) lenis.on('scroll', req);
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  try { if (localStorage.getItem('kidtl-lang') === 'en') { window.setLang('en'); } else { splitStatement(); } }
+  catch(e){ splitStatement(); }
+  onScroll(); scenes();
+})();
+</script>
 </body>
 </html>
